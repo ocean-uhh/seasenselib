@@ -199,6 +199,9 @@
                     <span class="s1">'rsk_is_measured'</span><span class="p">:</span> <span class="n">channel</span><span class="o">.</span><span class="n">isMeasured</span><span class="p">,</span>
                     <span class="s1">'rsk_is_derived'</span><span class="p">:</span> <span class="n">channel</span><span class="o">.</span><span class="n">isDerived</span><span class="p">,</span>
                 <span class="p">}</span>
+                <span class="c1"># The file's own units label; the pipeline normalises it.</span>
+                <span class="k">if</span> <span class="n">channel</span><span class="o">.</span><span class="n">units</span><span class="p">:</span>
+                    <span class="n">attrs</span><span class="p">[</span><span class="s1">'units'</span><span class="p">]</span> <span class="o">=</span> <span class="n">channel</span><span class="o">.</span><span class="n">units</span>
                 <span class="n">ds</span><span class="p">[</span><span class="n">channel</span><span class="o">.</span><span class="n">longName</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">attrs</span><span class="p">)</span>
 
         <span class="c1"># Store instrument info for metadata extraction</span>

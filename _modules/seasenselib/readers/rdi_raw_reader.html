@@ -108,6 +108,7 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">seasenselib.parameters</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">params</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">AbstractReader</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.utils.dataset_processor</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetProcessor</span>
 
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
@@ -528,6 +529,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_annotate_decoded_dataset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ds</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Add SeaSenseLib provenance and conservative metadata defaults."""</span>
         <span class="n">ds</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rename_configuration_fields</span><span class="p">(</span><span class="n">ds</span><span class="p">)</span>
+        <span class="n">DatasetProcessor</span><span class="o">.</span><span class="n">move_datetime_serialization_attrs</span><span class="p">(</span><span class="n">ds</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">variable_name</span><span class="p">,</span> <span class="n">attrs</span> <span class="ow">in</span> <span class="n">_RDI_ATTR_DEFAULTS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="k">if</span> <span class="n">variable_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ds</span><span class="p">:</span>
