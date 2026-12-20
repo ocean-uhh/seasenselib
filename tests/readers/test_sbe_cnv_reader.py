@@ -186,7 +186,8 @@ def test_controlled_pycnv_logging_filters_and_restores_logger(caplog):
 # ---------------------------------------------------------------------------
 
 _FIXTURES = Path(__file__).parent / "fixtures"
-_LP04_CNV = _FIXTURES / "lp04.cnv"
+# Header and first five scans of lp04.cnv (SBE19plus s/n 7321, 2013).
+_LP04_CNV = _FIXTURES / "lp04_header.cnv"
 
 
 def _cnv_header(path):
@@ -282,7 +283,7 @@ def test_free_channel_is_marked_and_distinguishable_from_a_populated_one():
 
 
 def test_lp04_fixture_turbidity_channel_is_captured():
-    """The committed lp04 fixture carries a TurbidityMeter on channel 6."""
+    """The lp04 header carries a TurbidityMeter on channel 6."""
     meta = _sensor_metadata(_cnv_header(_LP04_CNV))
 
     assert meta[6]["sensor_type"] == "TurbidityMeter"
