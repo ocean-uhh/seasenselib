@@ -346,51 +346,51 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">seasenselib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ssl</span>
 
 <span class="c1"># Automatic detection for unique extensions</span>
-<span class="n">dataset</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">&#39;your_file.cnv&#39;</span><span class="p">)</span>     <span class="c1"># SeaBird CNV files</span>
-<span class="n">dataset</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">&#39;your_file.hex&#39;</span><span class="p">)</span>     <span class="c1"># SeaBird SBE37 HEX files</span>
-<span class="n">dataset</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">&#39;logger_data.rsk&#39;</span><span class="p">)</span>   <span class="c1"># RBR RSK files (auto-selects modern/legacy)</span>
-<span class="n">dataset</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">&#39;grid_data.nc&#39;</span><span class="p">)</span>      <span class="c1"># NetCDF files</span>
-<span class="n">dataset</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">&#39;sensor_data.csv&#39;</span><span class="p">)</span>   <span class="c1"># CSV files</span>
-<span class="n">dataset</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">&#39;tob_data.tob&#39;</span><span class="p">)</span>      <span class="c1"># Seasun TOB files</span>
-<span class="n">dataset</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">&#39;aquadopp.aqd&#39;</span><span class="p">)</span>      <span class="c1"># Nortek raw files</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">'your_file.cnv'</span><span class="p">)</span>     <span class="c1"># SeaBird CNV files</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">'your_file.hex'</span><span class="p">)</span>     <span class="c1"># SeaBird SBE37 HEX files</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">'logger_data.rsk'</span><span class="p">)</span>   <span class="c1"># RBR RSK files (auto-selects modern/legacy)</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">'grid_data.nc'</span><span class="p">)</span>      <span class="c1"># NetCDF files</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">'sensor_data.csv'</span><span class="p">)</span>   <span class="c1"># CSV files</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">'tob_data.tob'</span><span class="p">)</span>      <span class="c1"># Seasun TOB files</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">'aquadopp.aqd'</span><span class="p">)</span>      <span class="c1"># Nortek raw files</span>
 </pre></div>
 </div>
 <p><strong>Explicit Format Specification:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># When automatic detection fails</span>
-<span class="n">dataset</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">&#39;data.txt&#39;</span><span class="p">,</span> <span class="n">file_format</span><span class="o">=</span><span class="s1">&#39;sbe-ascii&#39;</span><span class="p">)</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">'data.txt'</span><span class="p">,</span> <span class="n">file_format</span><span class="o">=</span><span class="s1">'sbe-ascii'</span><span class="p">)</span>
 
 <span class="c1"># For ambiguous extensions like .mat</span>
-<span class="n">rbr_data</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">&#39;logger_export.mat&#39;</span><span class="p">,</span> <span class="n">file_format</span><span class="o">=</span><span class="s1">&#39;rbr-matlab&#39;</span><span class="p">)</span>
-<span class="n">adcp_data</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">&#39;current_data.mat&#39;</span><span class="p">,</span> <span class="n">file_format</span><span class="o">=</span><span class="s1">&#39;adcp-matlab-uhhds&#39;</span><span class="p">)</span>
+<span class="n">rbr_data</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">'logger_export.mat'</span><span class="p">,</span> <span class="n">file_format</span><span class="o">=</span><span class="s1">'rbr-matlab'</span><span class="p">)</span>
+<span class="n">adcp_data</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">'current_data.mat'</span><span class="p">,</span> <span class="n">file_format</span><span class="o">=</span><span class="s1">'adcp-matlab-uhhds'</span><span class="p">)</span>
 
 <span class="c1"># RBR HEX files also require an explicit key because .hex auto-detects</span>
 <span class="c1"># as SeaBird SBE37 HEX</span>
-<span class="n">rbr_hex_data</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">&#39;logger.hex&#39;</span><span class="p">,</span> <span class="n">file_format</span><span class="o">=</span><span class="s1">&#39;rbr-hex&#39;</span><span class="p">)</span>
+<span class="n">rbr_hex_data</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">'logger.hex'</span><span class="p">,</span> <span class="n">file_format</span><span class="o">=</span><span class="s1">'rbr-hex'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Multi-file Formats:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Nortek instruments require both data and header files</span>
-<span class="n">nortek_data</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">&#39;current_meter.dat&#39;</span><span class="p">,</span>
-                       <span class="n">file_format</span><span class="o">=</span><span class="s1">&#39;nortek-ascii&#39;</span><span class="p">,</span>
-                       <span class="n">header_file</span><span class="o">=</span><span class="s1">&#39;current_meter.hdr&#39;</span><span class="p">)</span>
+<span class="n">nortek_data</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">'current_meter.dat'</span><span class="p">,</span>
+                       <span class="n">file_format</span><span class="o">=</span><span class="s1">'nortek-ascii'</span><span class="p">,</span>
+                       <span class="n">header_file</span><span class="o">=</span><span class="s1">'current_meter.hdr'</span><span class="p">)</span>
 
 <span class="c1"># Nortek AquaPro CSV exports use an explicit format key because .csv is</span>
 <span class="c1"># also used by the generic CSV reader</span>
-<span class="n">nortek_csv_data</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">&#39;Average Velocity DF3.csv&#39;</span><span class="p">,</span>
-                           <span class="n">file_format</span><span class="o">=</span><span class="s1">&#39;nortek-csv&#39;</span><span class="p">)</span>
+<span class="n">nortek_csv_data</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">'Average Velocity DF3.csv'</span><span class="p">,</span>
+                           <span class="n">file_format</span><span class="o">=</span><span class="s1">'nortek-csv'</span><span class="p">)</span>
 
 <span class="c1"># Nortek raw Aquadopp, Vector and AWAC data is decoded by MHKiT DOLfYN</span>
 <span class="c1"># (experimental)</span>
-<span class="n">nortek_raw_data</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">&#39;DS-FDA01.aqd&#39;</span><span class="p">,</span>
-                           <span class="n">file_format</span><span class="o">=</span><span class="s1">&#39;nortek-raw&#39;</span><span class="p">)</span>
+<span class="n">nortek_raw_data</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">'DS-FDA01.aqd'</span><span class="p">,</span>
+                           <span class="n">file_format</span><span class="o">=</span><span class="s1">'nortek-raw'</span><span class="p">)</span>
 
 <span class="c1"># RDI raw ADCP data is decoded by MHKiT DOLfYN</span>
-<span class="n">rdi_data</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">&#39;DS2_2025_recovery.000&#39;</span><span class="p">,</span>
-                    <span class="n">file_format</span><span class="o">=</span><span class="s1">&#39;rdi-raw&#39;</span><span class="p">,</span>
+<span class="n">rdi_data</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">'DS2_2025_recovery.000'</span><span class="p">,</span>
+                    <span class="n">file_format</span><span class="o">=</span><span class="s1">'rdi-raw'</span><span class="p">,</span>
                     <span class="n">nens</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
 
 <span class="c1"># Automatic detection also works for supported RDI raw suffixes:</span>
-<span class="n">rdi_data</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">&#39;DS2_2025_recovery.000&#39;</span><span class="p">,</span> <span class="n">nens</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">rdi_data</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">'DS2_2025_recovery.000'</span><span class="p">,</span> <span class="n">nens</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>For reader-specific interpretation notes, including conservative RDI raw ADCP

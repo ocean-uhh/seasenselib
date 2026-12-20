@@ -92,9 +92,9 @@
            <div itemprop="articleBody">
              
   <h1>Source code for seasenselib.plotters.depth_profile_plotter</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Module for creating vertical CTD profiles from sensor data.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">seasenselib.plotters.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">AbstractPlotter</span>
@@ -104,7 +104,7 @@
 <div class="viewcode-block" id="DepthProfilePlotter">
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.plotters.DepthProfilePlotter">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DepthProfilePlotter</span><span class="p">(</span><span class="n">AbstractPlotter</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Creates CTD depth profiles showing temperature and salinity vs depth.</span>
+<span class="w">    </span><span class="sd">"""Creates CTD depth profiles showing temperature and salinity vs depth.</span>
 <span class="sd">    </span>
 <span class="sd">    This class specializes in creating depth profile plots with depth on the</span>
 <span class="sd">    y-axis and temperature/salinity on separate x-axes.</span>
@@ -116,23 +116,23 @@
 <span class="sd">    </span>
 <span class="sd">    Methods:</span>
 <span class="sd">    --------</span>
-<span class="sd">    ``plot(output_file=None, title=&#39;Salinity and Temperature Profiles&#39;, show_grid=True, dot_size=3, show_lines_between_dots=True, *args, **kwargs)``</span>
+<span class="sd">    ``plot(output_file=None, title='Salinity and Temperature Profiles', show_grid=True, dot_size=3, show_lines_between_dots=True, *args, **kwargs)``</span>
 <span class="sd">        Creates and displays/saves the vertical profile plot.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
 <div class="viewcode-block" id="DepthProfilePlotter.plot">
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.plotters.DepthProfilePlotter.plot">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">output_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> 
-             <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;Salinity and Temperature Profiles&#39;</span><span class="p">,</span>
+             <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'Salinity and Temperature Profiles'</span><span class="p">,</span>
              <span class="n">show_grid</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">dot_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
              <span class="n">show_lines_between_dots</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates a vertical CTD profile plot.</span>
+<span class="w">        </span><span class="sd">"""Creates a vertical CTD profile plot.</span>
 <span class="sd">        </span>
 <span class="sd">        Parameters:</span>
 <span class="sd">        -----------</span>
 <span class="sd">        output_file : str, optional</span>
 <span class="sd">            Path to save the plot. If None, the plot is displayed.</span>
-<span class="sd">        title : str, default &#39;Salinity and Temperature Profiles&#39;</span>
+<span class="sd">        title : str, default 'Salinity and Temperature Profiles'</span>
 <span class="sd">            Title for the plot.</span>
 <span class="sd">        show_grid : bool, default True</span>
 <span class="sd">            Whether to show grid lines on the plot.</span>
@@ -147,7 +147,7 @@
 <span class="sd">        -------</span>
 <span class="sd">        ValueError:</span>
 <span class="sd">            If required variables (temperature, salinity, depth) are missing.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Validate required variables</span>
         <span class="n">required_vars</span> <span class="o">=</span> <span class="p">[</span><span class="n">params</span><span class="o">.</span><span class="n">TEMPERATURE</span><span class="p">,</span> <span class="n">params</span><span class="o">.</span><span class="n">SALINITY</span><span class="p">,</span> <span class="n">params</span><span class="o">.</span><span class="n">DEPTH</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_validate_required_variables</span><span class="p">(</span><span class="n">required_vars</span><span class="p">)</span>
@@ -180,13 +180,13 @@
                          <span class="nb">float</span><span class="p">(</span><span class="n">salinity</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">+</span> <span class="n">salinity_padding</span><span class="p">))</span>    
 
         <span class="c1"># Plot salinity on the primary y-axis</span>
-        <span class="n">salinity_color</span> <span class="o">=</span> <span class="s1">&#39;blue&#39;</span>    
+        <span class="n">salinity_color</span> <span class="o">=</span> <span class="s1">'blue'</span>    
         <span class="n">ax1</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">salinity_range</span><span class="p">)</span>
-        <span class="n">ax1</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">salinity</span><span class="p">,</span> <span class="n">depth</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">salinity_color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Salinity&#39;</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="n">dot_size</span><span class="p">)</span>
-        <span class="n">ax1</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">labelcolor</span><span class="o">=</span><span class="n">salinity_color</span><span class="p">)</span>
+        <span class="n">ax1</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">salinity</span><span class="p">,</span> <span class="n">depth</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">salinity_color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Salinity'</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="n">dot_size</span><span class="p">)</span>
+        <span class="n">ax1</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">'x'</span><span class="p">,</span> <span class="n">labelcolor</span><span class="o">=</span><span class="n">salinity_color</span><span class="p">)</span>
 
         <span class="c1"># Calculate the range for temperature with some padding for aesthetics</span>
-        <span class="n">temperature_color</span> <span class="o">=</span> <span class="s1">&#39;red&#39;</span>
+        <span class="n">temperature_color</span> <span class="o">=</span> <span class="s1">'red'</span>
         <span class="n">temperature_padding</span> <span class="o">=</span> <span class="nb">float</span><span class="p">((</span><span class="n">temperature</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">-</span> <span class="n">temperature</span><span class="o">.</span><span class="n">min</span><span class="p">())</span> <span class="o">*</span> <span class="mf">0.1</span><span class="p">)</span>
         <span class="n">temperature_range</span> <span class="o">=</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">temperature</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">-</span> <span class="n">temperature_padding</span><span class="p">),</span> 
                             <span class="nb">float</span><span class="p">(</span><span class="n">temperature</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">+</span> <span class="n">temperature_padding</span><span class="p">))</span>  
@@ -194,23 +194,23 @@
         <span class="c1"># Plot temperature on the secondary x-axis</span>
         <span class="n">ax2</span> <span class="o">=</span> <span class="n">ax1</span><span class="o">.</span><span class="n">twiny</span><span class="p">()</span>  <span class="c1"># Create a twin axis for temperature</span>
         <span class="n">ax2</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">temperature_range</span><span class="p">)</span>
-        <span class="n">ax2</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">temperature</span><span class="p">,</span> <span class="n">depth</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">temperature_color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Temperature&#39;</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="n">dot_size</span><span class="p">)</span>
-        <span class="n">ax2</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">labelcolor</span><span class="o">=</span><span class="n">temperature_color</span><span class="p">)</span>
+        <span class="n">ax2</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">temperature</span><span class="p">,</span> <span class="n">depth</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">temperature_color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Temperature'</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="n">dot_size</span><span class="p">)</span>
+        <span class="n">ax2</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">'x'</span><span class="p">,</span> <span class="n">labelcolor</span><span class="o">=</span><span class="n">temperature_color</span><span class="p">)</span>
 
         <span class="c1"># Plot lines between the dots</span>
         <span class="k">if</span> <span class="n">show_lines_between_dots</span><span class="p">:</span>
-            <span class="n">ax1</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">salinity</span><span class="p">,</span> <span class="n">depth</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">salinity_color</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
-            <span class="n">ax2</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">temperature</span><span class="p">,</span> <span class="n">depth</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">temperature_color</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+            <span class="n">ax1</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">salinity</span><span class="p">,</span> <span class="n">depth</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">salinity_color</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+            <span class="n">ax2</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">temperature</span><span class="p">,</span> <span class="n">depth</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">temperature_color</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 
         <span class="c1"># Add grid lines to the plot for better readability</span>
         <span class="k">if</span> <span class="n">show_grid</span><span class="p">:</span>
-            <span class="n">ax1</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s1">&#39;gray&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+            <span class="n">ax1</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'--'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 
         <span class="c1"># Set axis labels and title</span>
         <span class="n">ax1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
-        <span class="n">ax1</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Salinity&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">salinity_color</span><span class="p">)</span>
-        <span class="n">ax1</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Depth&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">)</span>
-        <span class="n">ax2</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Temperature&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">temperature_color</span><span class="p">)</span>
+        <span class="n">ax1</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Salinity'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">salinity_color</span><span class="p">)</span>
+        <span class="n">ax1</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Depth'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'black'</span><span class="p">)</span>
+        <span class="n">ax2</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Temperature'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">temperature_color</span><span class="p">)</span>
 
         <span class="c1"># Add a legend</span>
         <span class="n">ax1</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
@@ -226,27 +226,27 @@
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.plotters.DepthProfilePlotter.name">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">&quot;Depth Profile&quot;</span></div>
+        <span class="k">return</span> <span class="s2">"Depth Profile"</span></div>
 
 
 <div class="viewcode-block" id="DepthProfilePlotter.key">
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.plotters.DepthProfilePlotter.key">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">key</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">&quot;depth-profile&quot;</span></div>
+        <span class="k">return</span> <span class="s2">"depth-profile"</span></div>
 
 
 <div class="viewcode-block" id="DepthProfilePlotter.add_cli_arguments">
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.plotters.DepthProfilePlotter.add_cli_arguments">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">add_cli_arguments</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">parser</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Register CLI arguments for the depth profile plotter.&quot;&quot;&quot;</span>
-        <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--dot-size&#39;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
-                            <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Dot size for scatter plot (1-200)&#39;</span><span class="p">)</span>
-        <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--no-lines-between-dots&#39;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">&#39;store_true&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-                            <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Disable the connecting lines between dots&#39;</span><span class="p">)</span>
-        <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--no-grid&#39;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">&#39;store_true&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-                            <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Disable the grid&#39;</span><span class="p">)</span></div>
+<span class="w">        </span><span class="sd">"""Register CLI arguments for the depth profile plotter."""</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--dot-size'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+                            <span class="n">help</span><span class="o">=</span><span class="s1">'Dot size for scatter plot (1-200)'</span><span class="p">)</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--no-lines-between-dots'</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">'store_true'</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                            <span class="n">help</span><span class="o">=</span><span class="s1">'Disable the connecting lines between dots'</span><span class="p">)</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--no-grid'</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">'store_true'</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                            <span class="n">help</span><span class="o">=</span><span class="s1">'Disable the grid'</span><span class="p">)</span></div>
 </div>
 
 </pre></div>

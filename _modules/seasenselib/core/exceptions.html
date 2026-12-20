@@ -92,15 +92,15 @@
            <div itemprop="articleBody">
              
   <h1>Source code for seasenselib.core.exceptions</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Custom exceptions for SeaSenseLib.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 
 <div class="viewcode-block" id="SeaSenseLibError">
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.core.SeaSenseLibError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SeaSenseLibError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Base exception for SeaSenseLib.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Base exception for SeaSenseLib."""</span>
     <span class="k">pass</span></div>
 
 
@@ -108,7 +108,7 @@
 <div class="viewcode-block" id="FormatDetectionError">
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.core.FormatDetectionError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FormatDetectionError</span><span class="p">(</span><span class="n">SeaSenseLibError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Raised when file format cannot be detected.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Raised when file format cannot be detected."""</span>
     <span class="k">pass</span></div>
 
 
@@ -116,7 +116,7 @@
 <div class="viewcode-block" id="DependencyError">
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.core.DependencyError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DependencyError</span><span class="p">(</span><span class="n">SeaSenseLibError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Raised when required dependencies are not available.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Raised when required dependencies are not available."""</span>
     <span class="k">pass</span></div>
 
 
@@ -124,18 +124,18 @@
 <div class="viewcode-block" id="ValidationError">
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.core.ValidationError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ValidationError</span><span class="p">(</span><span class="n">SeaSenseLibError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Raised when input validation fails.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Raised when input validation fails."""</span>
     <span class="k">pass</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ReaderError</span><span class="p">(</span><span class="n">SeaSenseLibError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Raised when data reading fails.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Raised when data reading fails."""</span>
     <span class="k">pass</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">WriterError</span><span class="p">(</span><span class="n">SeaSenseLibError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Raised when data writing fails.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Raised when data writing fails."""</span>
     <span class="k">pass</span>
 </pre></div>
 

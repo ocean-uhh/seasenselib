@@ -92,12 +92,12 @@
            <div itemprop="articleBody">
              
   <h1>Source code for seasenselib.core.io_manager</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Data I/O management.</span>
 
 <span class="sd">This module provides a lightweight coordinator for data reading and writing operations.</span>
 <span class="sd">The actual work is delegated to specialized factories and autodiscovery.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Any</span>
@@ -109,7 +109,7 @@
 <div class="viewcode-block" id="DataIOManager">
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.core.DataIOManager">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DataIOManager</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Lightweight coordinator for data reading and writing operations.</span>
+<span class="w">    </span><span class="sd">"""Lightweight coordinator for data reading and writing operations.</span>
 <span class="sd">    </span>
 <span class="sd">    This class delegates the actual work to specialized factories while</span>
 <span class="sd">    providing a simple unified interface for CLI and API consumers.</span>
@@ -128,10 +128,10 @@
 <span class="sd">        Creates reader instances</span>
 <span class="sd">    writer_factory : WriterFactory</span>
 <span class="sd">        Creates writer instances</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the I/O manager with its dependencies.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Initialize the I/O manager with its dependencies."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">format_detector</span> <span class="o">=</span> <span class="n">FormatDetector</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">reader_factory</span> <span class="o">=</span> <span class="n">ReaderFactory</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">writer_factory</span> <span class="o">=</span> <span class="n">WriterFactory</span><span class="p">()</span>
@@ -141,7 +141,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">read_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">format_hint</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                   <span class="n">header_input_file</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                   <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Read data from input file.</span>
 <span class="sd">        </span>
 <span class="sd">        Parameters:</span>
@@ -168,16 +168,16 @@
 <span class="sd">        -------</span>
 <span class="sd">        ReaderError</span>
 <span class="sd">            If reading fails</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Validate input file</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">input_file</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="n">ReaderError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Input file does not exist: </span><span class="si">{</span><span class="n">input_file</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">ReaderError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Input file does not exist: </span><span class="si">{</span><span class="n">input_file</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="c1"># Detect format</span>
         <span class="n">format_key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">format_detector</span><span class="o">.</span><span class="n">detect_format</span><span class="p">(</span><span class="n">input_file</span><span class="p">,</span> <span class="n">format_hint</span><span class="p">)</span>
 
-        <span class="n">return_metadata</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;return_metadata&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>
-        <span class="n">validate_reader_args</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;_validate_reader_args&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>
+        <span class="n">return_metadata</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'return_metadata'</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>
+        <span class="n">validate_reader_args</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'_validate_reader_args'</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>
 
         <span class="c1"># Create reader and get data</span>
         <span class="n">reader</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reader_factory</span><span class="o">.</span><span class="n">create_reader</span><span class="p">(</span>
@@ -190,7 +190,7 @@
         <span class="n">data</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">data</span>
 
         <span class="k">if</span> <span class="n">return_metadata</span><span class="p">:</span>
-            <span class="n">metadata</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">reader</span><span class="p">,</span> <span class="s1">&#39;processing_metadata&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="n">metadata</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">reader</span><span class="p">,</span> <span class="s1">'processing_metadata'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">data</span><span class="p">,</span> <span class="n">metadata</span>
 
         <span class="k">return</span> <span class="n">data</span></div>
@@ -205,7 +205,7 @@
         <span class="n">format_hint</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Write data to output file.</span>
 <span class="sd">        </span>
 <span class="sd">        Parameters:</span>
@@ -215,7 +215,7 @@
 <span class="sd">        output_file : str</span>
 <span class="sd">            Path to the output file</span>
 <span class="sd">        format_hint : str, optional</span>
-<span class="sd">            Format hint to override auto-detection (e.g., &#39;netcdf&#39;, &#39;csv&#39;, &#39;excel&#39;)</span>
+<span class="sd">            Format hint to override auto-detection (e.g., 'netcdf', 'csv', 'excel')</span>
 <span class="sd">        **kwargs</span>
 <span class="sd">            Writer-specific parameters passed through to the writer.</span>
 <span class="sd">            </span>
@@ -223,8 +223,8 @@
 <span class="sd">        -------</span>
 <span class="sd">        WriterError</span>
 <span class="sd">            If writing fails</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># Detect and validate output format (returns format_key like &#39;netcdf&#39;)</span>
+<span class="sd">        """</span>
+        <span class="c1"># Detect and validate output format (returns format_key like 'netcdf')</span>
         <span class="n">format_key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">format_detector</span><span class="o">.</span><span class="n">validate_output_format</span><span class="p">(</span><span class="n">output_file</span><span class="p">,</span> <span class="n">format_hint</span><span class="p">)</span>
 
         <span class="c1"># Create output directory if needed</span>
@@ -236,7 +236,7 @@
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_ensure_output_directory</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">output_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create output directory if it doesn&#39;t exist.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Create output directory if it doesn't exist."""</span>
         <span class="n">output_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">output_file</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">output_dir</span><span class="p">:</span>
             <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>

@@ -92,13 +92,13 @@
            <div itemprop="articleBody">
              
   <h1>Source code for seasenselib.processors.base</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Module for abstract base class for processing sensor data from xarray Datasets.</span>
 
 <span class="sd">This module defines the `AbstractProcessor` class, which serves as a base class for</span>
 <span class="sd">all processor implementations in the SeaSenseLib package. Concrete processor classes should</span>
 <span class="sd">inherit from this class and implement their specific processing methods.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
@@ -107,7 +107,7 @@
 <div class="viewcode-block" id="AbstractProcessor">
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.processors.base.AbstractProcessor">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">AbstractProcessor</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Abstract base class for processing sensor data from xarray Datasets.</span>
+<span class="w">    </span><span class="sd">"""Abstract base class for processing sensor data from xarray Datasets.</span>
 <span class="sd">    </span>
 <span class="sd">    This class provides a common interface for all processor implementations.</span>
 <span class="sd">    All concrete processor classes should inherit from this class and implement</span>
@@ -122,10 +122,10 @@
 <span class="sd">    --------</span>
 <span class="sd">    __init__(data: xr.Dataset):</span>
 <span class="sd">        Initializes the processor with the provided xarray Dataset.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the processor with the provided xarray Dataset.</span>
+<span class="w">        </span><span class="sd">"""Initialize the processor with the provided xarray Dataset.</span>
 <span class="sd">        </span>
 <span class="sd">        Parameters:</span>
 <span class="sd">        -----------</span>
@@ -136,9 +136,9 @@
 <span class="sd">        -------</span>
 <span class="sd">        TypeError:</span>
 <span class="sd">            If the provided data is not an xarray Dataset.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;Data must be an xarray.Dataset&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Data must be an xarray.Dataset"</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">data</span>
 
@@ -146,7 +146,7 @@
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.processors.base.AbstractProcessor.process">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">process</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Process the dataset.</span>
+<span class="w">        </span><span class="sd">"""Process the dataset.</span>
 <span class="sd">        </span>
 <span class="sd">        This method should be implemented by concrete processor classes</span>
 <span class="sd">        to define their specific processing logic.</span>
@@ -155,14 +155,14 @@
 <span class="sd">        --------</span>
 <span class="sd">        Any:</span>
 <span class="sd">            The result of the processing operation.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">pass</span></div>
 
 
 <div class="viewcode-block" id="AbstractProcessor.validate_parameter">
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.processors.base.AbstractProcessor.validate_parameter">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">validate_parameter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parameter_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Validate that a parameter exists in the dataset.</span>
+<span class="w">        </span><span class="sd">"""Validate that a parameter exists in the dataset.</span>
 <span class="sd">        </span>
 <span class="sd">        Parameters:</span>
 <span class="sd">        -----------</span>
@@ -173,15 +173,15 @@
 <span class="sd">        -------</span>
 <span class="sd">        ValueError:</span>
 <span class="sd">            If the parameter is not found in the dataset.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">parameter_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Parameter &#39;</span><span class="si">{</span><span class="n">parameter_name</span><span class="si">}</span><span class="s2">&#39; not found in dataset&quot;</span><span class="p">)</span></div>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Parameter '</span><span class="si">{</span><span class="n">parameter_name</span><span class="si">}</span><span class="s2">' not found in dataset"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="AbstractProcessor.validate_coordinate">
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.processors.base.AbstractProcessor.validate_coordinate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">validate_coordinate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">coordinate_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Validate that a coordinate exists in the dataset.</span>
+<span class="w">        </span><span class="sd">"""Validate that a coordinate exists in the dataset.</span>
 <span class="sd">        </span>
 <span class="sd">        Parameters:</span>
 <span class="sd">        -----------</span>
@@ -192,9 +192,9 @@
 <span class="sd">        -------</span>
 <span class="sd">        ValueError:</span>
 <span class="sd">            If the coordinate is not found in the dataset.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">coordinate_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">coords</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Coordinate &#39;</span><span class="si">{</span><span class="n">coordinate_name</span><span class="si">}</span><span class="s2">&#39; not found in dataset&quot;</span><span class="p">)</span></div>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Coordinate '</span><span class="si">{</span><span class="n">coordinate_name</span><span class="si">}</span><span class="s2">' not found in dataset"</span><span class="p">)</span></div>
 </div>
 
 </pre></div>

@@ -107,7 +107,7 @@
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
 <section id="requirements">
 <h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading"></a></h2>
-<p>SeaSenseLib requires Python 3.10 or later and depends on several scientific Python packages, all of which are installed automatically by <code class="docutils literal notranslate"><span class="pre">pip</span></code>:</p>
+<p>SeaSenseLib requires Python 3.11 or later and depends on several scientific Python packages, all of which are installed automatically by <code class="docutils literal notranslate"><span class="pre">pip</span></code>:</p>
 <ul class="simple">
 <li><p><strong>Core data handling</strong>: xarray, pandas, numpy, scipy</p></li>
 <li><p><strong>File format support</strong>: netcdf4, pycnv, pyrsktools, seabirdscientific, mhkit (with the <code class="docutils literal notranslate"><span class="pre">dolfyn</span></code> extra, for Nortek/RDI raw data)</p></li>
@@ -115,11 +115,11 @@
 <li><p><strong>Plotting</strong>: matplotlib</p></li>
 </ul>
 <p>You do not need to install these individually — they come with SeaSenseLib.</p>
-<p>If you are new to Python, first check that Python 3.10+ is available:</p>
+<p>If you are new to Python, first check that Python 3.11+ is available:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>--version
 </pre></div>
 </div>
-<p>If it reports a version below 3.10 (or the command is not found), install a current Python from <a class="reference external" href="https://www.python.org/downloads/">python.org</a> or via a distribution such as Miniconda (see below) before continuing.</p>
+<p>If it reports a version below 3.11 (or the command is not found), install a current Python from <a class="reference external" href="https://www.python.org/downloads/">python.org</a> or via a distribution such as Miniconda (see below) before continuing.</p>
 </section>
 <section id="install-from-pypi">
 <h2>Install from PyPI<a class="headerlink" href="#install-from-pypi" title="Link to this heading"></a></h2>
@@ -174,7 +174,7 @@ venv\Scripts\activate.bat
 </li>
 <li><p><strong>Install in development mode:</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip<span class="w"> </span>setuptools<span class="w"> </span>wheel
-pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev]&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span>
 </pre></div>
 </div>
 <p>This installs SeaSenseLib in “editable” mode (changes to the source take effect immediately without reinstalling). The <code class="docutils literal notranslate"><span class="pre">[dev]</span></code> part is an optional dependency group that adds tools needed only for development — pytest (running tests), sphinx, nbsphinx, myst-parser and the RTD theme (building these docs), plus build and twine (packaging). A plain <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code> skips those.</p>
@@ -182,7 +182,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 </li>
 </ol>
 <p><strong>Using the conda environment file:</strong></p>
-<p>For development with conda, the repository provides an <code class="docutils literal notranslate"><span class="pre">environment.yml</span></code> that creates an environment named <code class="docutils literal notranslate"><span class="pre">seasenselib</span></code> with Python (3.10–3.13), <code class="docutils literal notranslate"><span class="pre">gsw</span></code>, <code class="docutils literal notranslate"><span class="pre">pandoc</span></code>, and all runtime and development dependencies:</p>
+<p>For development with conda, the repository provides an <code class="docutils literal notranslate"><span class="pre">environment.yml</span></code> that creates an environment named <code class="docutils literal notranslate"><span class="pre">seasenselib</span></code> with Python (3.11–3.13), <code class="docutils literal notranslate"><span class="pre">gsw</span></code>, <code class="docutils literal notranslate"><span class="pre">pandoc</span></code>, and all runtime and development dependencies:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>environment.yml
 conda<span class="w"> </span>activate<span class="w"> </span>seasenselib
 pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
@@ -216,7 +216,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 <p><strong>Test the Python library:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">seasenselib</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">seasenselib.readers</span><span class="w"> </span><span class="kn">import</span> <span class="n">SbeCnvReader</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;SeaSenseLib installed successfully!&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"SeaSenseLib installed successfully!"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Run the test suite (development installation only):</strong></p>
@@ -235,7 +235,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 </div>
 </li>
 <li><p><strong>Permission errors</strong>: On some systems, you may need to use <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--user</span></code> to install packages in your user directory.</p></li>
-<li><p><strong>Python version</strong>: Ensure you’re using Python 3.10 or later:</p>
+<li><p><strong>Python version</strong>: Ensure you’re using Python 3.11 or later:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>--version
 </pre></div>
 </div>

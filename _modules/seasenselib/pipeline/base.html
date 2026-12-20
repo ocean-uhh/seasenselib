@@ -92,11 +92,11 @@
            <div itemprop="articleBody">
              
   <h1>Source code for seasenselib.pipeline.base</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Base classes for the stage system.</span>
 
 <span class="sd">This module defines the core interfaces that all stages must implement.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
@@ -109,7 +109,7 @@
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.pipeline.StageContext">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">StageContext</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Context object passed between stages in the pipeline.</span>
 <span class="sd">    </span>
 <span class="sd">    Contains the dataset being processed and accumulated metadata.</span>
@@ -125,18 +125,18 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import xarray as xr</span>
-<span class="sd">    &gt;&gt;&gt; ds = xr.Dataset({&#39;temp&#39;: ([&#39;time&#39;], [10, 11, 12])})</span>
-<span class="sd">    &gt;&gt;&gt; context = StageContext(ds, metadata={&#39;source&#39;: &#39;test.cnv&#39;})</span>
-<span class="sd">    &gt;&gt;&gt; context.metadata[&#39;variables_mapped&#39;] = [&#39;temp&#39;]</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    &gt;&gt;&gt; ds = xr.Dataset({'temp': (['time'], [10, 11, 12])})</span>
+<span class="sd">    &gt;&gt;&gt; context = StageContext(ds, metadata={'source': 'test.cnv'})</span>
+<span class="sd">    &gt;&gt;&gt; context.metadata['variables_mapped'] = ['temp']</span>
+<span class="sd">    """</span>
     
     <span class="n">dataset</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span>
     <span class="n">metadata</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
     
 <div class="viewcode-block" id="StageContext.copy">
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.pipeline.StageContext.copy">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">&#39;StageContext&#39;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">'StageContext'</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Create a shallow copy of the context.</span>
 <span class="sd">        </span>
 <span class="sd">        The dataset is not copied (xarray datasets are immutable by convention).</span>
@@ -146,7 +146,7 @@
 <span class="sd">        -------</span>
 <span class="sd">        StageContext</span>
 <span class="sd">            A new context with the same dataset and a copy of metadata.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">StageContext</span><span class="p">(</span>
             <span class="n">dataset</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">dataset</span><span class="p">,</span>
             <span class="n">metadata</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -158,7 +158,7 @@
 <div class="viewcode-block" id="Stage">
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.pipeline.Stage">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Stage</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Abstract base class for all processing stages.</span>
 <span class="sd">    </span>
 <span class="sd">    Each stage performs a specific transformation or enrichment on the dataset.</span>
@@ -177,20 +177,20 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; class MyStage(Stage):</span>
 <span class="sd">    ...     def name(self) -&gt; str:</span>
-<span class="sd">    ...         return &quot;my_stage&quot;</span>
+<span class="sd">    ...         return "my_stage"</span>
 <span class="sd">    ...     </span>
 <span class="sd">    ...     def process(self, context: StageContext) -&gt; StageContext:</span>
 <span class="sd">    ...         # Add a new variable</span>
-<span class="sd">    ...         context.dataset[&#39;new_var&#39;] = context.dataset[&#39;temp&#39;] * 2</span>
-<span class="sd">    ...         context.metadata[&#39;my_stage_applied&#39;] = True</span>
+<span class="sd">    ...         context.dataset['new_var'] = context.dataset['temp'] * 2</span>
+<span class="sd">    ...         context.metadata['my_stage_applied'] = True</span>
 <span class="sd">    ...         return context</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     
 <div class="viewcode-block" id="Stage.name">
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.pipeline.Stage.name">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the unique identifier for this stage.</span>
 <span class="sd">        </span>
 <span class="sd">        This name is used for:</span>
@@ -201,8 +201,8 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        str</span>
-<span class="sd">            Unique stage identifier (e.g., &#39;mapping&#39;, &#39;metadata_enrichment&#39;)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            Unique stage identifier (e.g., 'mapping', 'metadata_enrichment')</span>
+<span class="sd">        """</span>
         <span class="k">pass</span></div>
 
     
@@ -210,10 +210,10 @@
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.pipeline.Stage.process">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">process</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="n">StageContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StageContext</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Process the dataset and return updated context.</span>
 <span class="sd">        </span>
-<span class="sd">        This is the main method where the layer&#39;s transformation logic lives.</span>
+<span class="sd">        This is the main method where the layer's transformation logic lives.</span>
 <span class="sd">        </span>
 <span class="sd">        The stage should:</span>
 <span class="sd">        1. Read from context.dataset and context.metadata</span>
@@ -239,14 +239,14 @@
 <span class="sd">        ------</span>
 <span class="sd">        Exception</span>
 <span class="sd">            If processing fails. Exceptions are propagated to the pipeline.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">pass</span></div>
 
     
 <div class="viewcode-block" id="Stage.can_process">
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.pipeline.Stage.can_process">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">can_process</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="n">StageContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Check if this stage can process the current context.</span>
 <span class="sd">        </span>
 <span class="sd">        This method is called by the pipeline before process(). If it returns</span>
@@ -271,15 +271,15 @@
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; def can_process(self, context: StageContext) -&gt; bool:</span>
 <span class="sd">        ...     # Only process if temperature variable exists</span>
-<span class="sd">        ...     return &#39;temperature&#39; in context.dataset.data_vars</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        ...     return 'temperature' in context.dataset.data_vars</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="kc">True</span></div>
 
     
 <div class="viewcode-block" id="Stage.configure">
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.pipeline.Stage.configure">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">configure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Configure the stage with settings from configuration.</span>
 <span class="sd">        </span>
 <span class="sd">        Called by the pipeline when building from configuration.</span>
@@ -294,18 +294,18 @@
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; class MyStage(Stage):</span>
 <span class="sd">        ...     def __init__(self):</span>
-<span class="sd">        ...         self.option = &quot;default&quot;</span>
+<span class="sd">        ...         self.option = "default"</span>
 <span class="sd">        ...     </span>
 <span class="sd">        ...     def configure(self, config: Dict[str, Any]) -&gt; None:</span>
-<span class="sd">        ...         if &#39;option&#39; in config:</span>
-<span class="sd">        ...             self.option = config[&#39;option&#39;]</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        ...         if 'option' in config:</span>
+<span class="sd">        ...             self.option = config['option']</span>
+<span class="sd">        """</span>
         <span class="k">pass</span></div>
 
     
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;String representation of the layer.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(name=&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2">&#39;)&quot;</span></div>
+<span class="w">        </span><span class="sd">"""String representation of the layer."""</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(name='</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2">')"</span></div>
 
 </pre></div>
 

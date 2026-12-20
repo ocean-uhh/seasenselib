@@ -126,16 +126,16 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">seasenselib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ssl</span>
 
 <span class="c1"># Read a SeaBird CNV file. Format is auto-detected from the extension.</span>
-<span class="n">ds</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;station001.cnv&quot;</span><span class="p">)</span>
+<span class="n">ds</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"station001.cnv"</span><span class="p">)</span>
 
 <span class="c1"># Inspect it — it is a standard xarray Dataset.</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">ds</span><span class="p">)</span>
 
 <span class="c1"># Write it out as a CF-compliant NetCDF file.</span>
-<span class="n">ssl</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="s2">&quot;station001.nc&quot;</span><span class="p">,</span> <span class="n">file_format</span><span class="o">=</span><span class="s2">&quot;netcdf&quot;</span><span class="p">)</span>
+<span class="n">ssl</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="s2">"station001.nc"</span><span class="p">,</span> <span class="n">file_format</span><span class="o">=</span><span class="s2">"netcdf"</span><span class="p">)</span>
 
 <span class="c1"># Or make a T-S diagram.</span>
-<span class="n">ssl</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;ts-diagram&quot;</span><span class="p">,</span> <span class="n">ds</span><span class="p">,</span> <span class="n">output_file</span><span class="o">=</span><span class="s2">&quot;station001_ts.png&quot;</span><span class="p">)</span>
+<span class="n">ssl</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"ts-diagram"</span><span class="p">,</span> <span class="n">ds</span><span class="p">,</span> <span class="n">output_file</span><span class="o">=</span><span class="s2">"station001_ts.png"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>When automatic format detection is not enough (ambiguous extensions such as <code class="docutils literal notranslate"><span class="pre">.mat</span></code> or <code class="docutils literal notranslate"><span class="pre">.hex</span></code>), pass an explicit <code class="docutils literal notranslate"><span class="pre">file_format</span></code> key — see <a class="reference internal" href="supported_formats.html"><span class="doc">Supported File Formats</span></a>.</p>
@@ -143,9 +143,9 @@
 <section id="the-processing-pipeline">
 <h2>The processing pipeline<a class="headerlink" href="#the-processing-pipeline" title="Link to this heading"></a></h2>
 <p>By default, reading applies a processing pipeline that turns raw data into a standardized Level-1 dataset. You can choose how much processing to apply with the <code class="docutils literal notranslate"><span class="pre">pipeline_profile</span></code> argument:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ds</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;station001.cnv&quot;</span><span class="p">,</span> <span class="n">pipeline_profile</span><span class="o">=</span><span class="s2">&quot;minimal&quot;</span><span class="p">)</span>  <span class="c1"># mapping only</span>
-<span class="n">ds</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;station001.cnv&quot;</span><span class="p">,</span> <span class="n">pipeline_profile</span><span class="o">=</span><span class="s2">&quot;default&quot;</span><span class="p">)</span>  <span class="c1"># conservative L1</span>
-<span class="n">ds</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">&quot;station001.cnv&quot;</span><span class="p">,</span> <span class="n">pipeline_profile</span><span class="o">=</span><span class="s2">&quot;full&quot;</span><span class="p">)</span>     <span class="c1"># all stages</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ds</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"station001.cnv"</span><span class="p">,</span> <span class="n">pipeline_profile</span><span class="o">=</span><span class="s2">"minimal"</span><span class="p">)</span>  <span class="c1"># mapping only</span>
+<span class="n">ds</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"station001.cnv"</span><span class="p">,</span> <span class="n">pipeline_profile</span><span class="o">=</span><span class="s2">"default"</span><span class="p">)</span>  <span class="c1"># conservative L1</span>
+<span class="n">ds</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"station001.cnv"</span><span class="p">,</span> <span class="n">pipeline_profile</span><span class="o">=</span><span class="s2">"full"</span><span class="p">)</span>     <span class="c1"># all stages</span>
 </pre></div>
 </div>
 <ul class="simple">

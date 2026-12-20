@@ -92,11 +92,11 @@
            <div itemprop="articleBody">
              
   <h1>Source code for seasenselib.pipeline.factory</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Factory functions for creating pipelines.</span>
 
 <span class="sd">This module provides convenience functions for creating common pipeline configurations.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Dict</span>
@@ -109,7 +109,7 @@
 <div class="viewcode-block" id="default_pipeline">
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.pipeline.default_pipeline">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">default_pipeline</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Pipeline</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Create the default pipeline for SeaSenseLib.</span>
 
 <span class="sd">    The default pipeline includes (in order):</span>
@@ -121,8 +121,8 @@
 <span class="sd">    6. Metadata Enrichment</span>
 <span class="sd">    7. Validation</span>
 <span class="sd">    8. Finalization</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">config</span> <span class="o">=</span> <span class="n">PipelineConfig</span><span class="o">.</span><span class="n">from_resource</span><span class="p">(</span><span class="s2">&quot;default&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="n">PipelineConfig</span><span class="o">.</span><span class="n">from_resource</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">create_pipeline</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span></div>
 
 
@@ -130,14 +130,14 @@
 <div class="viewcode-block" id="minimal_pipeline">
 <a class="viewcode-back" href="../../../api_reference.html#seasenselib.pipeline.minimal_pipeline">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">minimal_pipeline</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Pipeline</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Create a minimal pipeline with only essential transformations.</span>
 
 <span class="sd">    Includes (in order):</span>
 <span class="sd">    1. Mapping</span>
 <span class="sd">    2. Finalization</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">config</span> <span class="o">=</span> <span class="n">PipelineConfig</span><span class="o">.</span><span class="n">from_resource</span><span class="p">(</span><span class="s2">&quot;minimal&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="n">PipelineConfig</span><span class="o">.</span><span class="n">from_resource</span><span class="p">(</span><span class="s2">"minimal"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">create_pipeline</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span></div>
 
 
@@ -150,9 +150,9 @@
     <span class="n">stage_names</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">config</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">PipelineConfig</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Pipeline</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Create a pipeline from stage names or configuration.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">registry</span> <span class="o">=</span> <span class="n">StageRegistry</span><span class="o">.</span><span class="n">get_instance</span><span class="p">()</span>
 
     <span class="k">if</span> <span class="n">config</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -182,16 +182,16 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">list_available_pipelines</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">resources</span>
 
-    <span class="n">profiles</span> <span class="o">=</span> <span class="n">resources</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="s1">&#39;seasenselib.config.pipeline&#39;</span><span class="p">)</span>
+    <span class="n">profiles</span> <span class="o">=</span> <span class="n">resources</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="s1">'seasenselib.config.pipeline'</span><span class="p">)</span>
     <span class="n">result</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
 
     <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">profiles</span><span class="o">.</span><span class="n">iterdir</span><span class="p">():</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">entry</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.json&#39;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">entry</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'.json'</span><span class="p">):</span>
             <span class="k">continue</span>
         <span class="n">name</span> <span class="o">=</span> <span class="n">entry</span><span class="o">.</span><span class="n">name</span><span class="p">[:</span><span class="o">-</span><span class="mi">5</span><span class="p">]</span>
         <span class="n">config</span> <span class="o">=</span> <span class="n">PipelineConfig</span><span class="o">.</span><span class="n">from_resource</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
         <span class="n">stages</span> <span class="o">=</span> <span class="p">[</span><span class="n">stage</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">stage</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">get_enabled_stages</span><span class="p">()]</span>
-        <span class="n">description</span> <span class="o">=</span> <span class="s2">&quot; -&gt; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">stages</span><span class="p">)</span> <span class="k">if</span> <span class="n">stages</span> <span class="k">else</span> <span class="s2">&quot;No stages configured&quot;</span>
+        <span class="n">description</span> <span class="o">=</span> <span class="s2">" -&gt; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">stages</span><span class="p">)</span> <span class="k">if</span> <span class="n">stages</span> <span class="k">else</span> <span class="s2">"No stages configured"</span>
         <span class="n">result</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">description</span>
 
     <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span></div>
@@ -199,10 +199,10 @@
 
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;default_pipeline&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;minimal_pipeline&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;create_pipeline&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;list_available_pipelines&#39;</span><span class="p">,</span>
+    <span class="s1">'default_pipeline'</span><span class="p">,</span>
+    <span class="s1">'minimal_pipeline'</span><span class="p">,</span>
+    <span class="s1">'create_pipeline'</span><span class="p">,</span>
+    <span class="s1">'list_available_pipelines'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 

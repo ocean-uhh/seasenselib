@@ -92,7 +92,7 @@
            <div itemprop="articleBody">
              
   <h1>Source code for seasenselib.pipeline.transformation.stage</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Transformation stage.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Transformation stage."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -113,7 +113,7 @@
 <div class="viewcode-block" id="TransformationStage">
 <a class="viewcode-back" href="../../../../api_reference.html#seasenselib.pipeline.TransformationStage">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">TransformationStage</span><span class="p">(</span><span class="n">Stage</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Apply optional data/value transformations before validation.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Apply optional data/value transformations before validation."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">transformations</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">ITransformation</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_explicit_transformations</span> <span class="o">=</span> <span class="p">(</span>
@@ -124,7 +124,7 @@
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_explicit_transformations</span> <span class="ow">is</span> <span class="kc">None</span>
             <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_explicit_transformations</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_handler_order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;reader&quot;</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_handler_order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"reader"</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_runner</span> <span class="o">=</span> <span class="n">TransformationRunner</span><span class="p">(</span>
             <span class="n">transformations</span><span class="o">=</span><span class="n">initial_transformations</span><span class="p">,</span>
             <span class="n">stage_name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">(),</span>
@@ -139,7 +139,7 @@
 <div class="viewcode-block" id="TransformationStage.name">
 <a class="viewcode-back" href="../../../../api_reference.html#seasenselib.pipeline.TransformationStage.name">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">&quot;transformation&quot;</span></div>
+        <span class="k">return</span> <span class="s2">"transformation"</span></div>
 
 
 <div class="viewcode-block" id="TransformationStage.configure">
@@ -148,25 +148,25 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
             <span class="k">return</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_enabled_formats</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_normalized_set</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;enabled_formats&quot;</span><span class="p">))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_disabled_formats</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_normalized_set</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;disabled_formats&quot;</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_enabled_formats</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_normalized_set</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"enabled_formats"</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_disabled_formats</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_normalized_set</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"disabled_formats"</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_enabled_reader_classes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_normalized_set</span><span class="p">(</span>
-            <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;enabled_reader_classes&quot;</span><span class="p">),</span>
+            <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"enabled_reader_classes"</span><span class="p">),</span>
             <span class="n">lower</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_disabled_reader_classes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_normalized_set</span><span class="p">(</span>
-            <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;disabled_reader_classes&quot;</span><span class="p">),</span>
+            <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"disabled_reader_classes"</span><span class="p">),</span>
             <span class="n">lower</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_enabled_reader_groups</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_normalized_set</span><span class="p">(</span>
-            <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;enabled_reader_groups&quot;</span><span class="p">)</span>
+            <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"enabled_reader_groups"</span><span class="p">)</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_disabled_reader_groups</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_normalized_set</span><span class="p">(</span>
-            <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;disabled_reader_groups&quot;</span><span class="p">)</span>
+            <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"disabled_reader_groups"</span><span class="p">)</span>
         <span class="p">)</span>
 
-        <span class="n">handlers</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;handlers&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="s2">&quot;handlers&quot;</span> <span class="ow">in</span> <span class="n">config</span><span class="p">:</span>
+        <span class="n">handlers</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"handlers"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"handlers"</span> <span class="ow">in</span> <span class="n">config</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">handlers</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_handler_order</span> <span class="o">=</span> <span class="p">[]</span>
             <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">handlers</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
@@ -175,7 +175,7 @@
                 <span class="bp">self</span><span class="o">.</span><span class="n">_handler_order</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">handlers</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_handler_order</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_explicit_transformations</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="s2">&quot;handlers&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">config</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_explicit_transformations</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="s2">"handlers"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">config</span><span class="p">:</span>
             <span class="n">transformations</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_explicit_transformations</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">transformations</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_configured_handlers</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
@@ -203,8 +203,8 @@
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_handler_mapping</span><span class="p">(</span><span class="n">handler_order</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">[</span><span class="n">ITransformation</span><span class="p">]]:</span>
         <span class="n">mapping</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">[</span><span class="n">ITransformation</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;reader&quot;</span><span class="p">:</span> <span class="n">ReaderTransformations</span><span class="p">,</span>
-            <span class="s2">&quot;nortek_coordinate_system&quot;</span><span class="p">:</span> <span class="n">NortekCoordinateTransformation</span><span class="p">,</span>
+            <span class="s2">"reader"</span><span class="p">:</span> <span class="n">ReaderTransformations</span><span class="p">,</span>
+            <span class="s2">"nortek_coordinate_system"</span><span class="p">:</span> <span class="n">NortekCoordinateTransformation</span><span class="p">,</span>
         <span class="p">}</span>
         <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">mapping</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">handler_order</span><span class="p">):</span>
             <span class="n">plugin_mapping</span> <span class="o">=</span> <span class="n">HandlerRegistry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
@@ -224,14 +224,14 @@
                 <span class="k">continue</span>
             <span class="n">transformation</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">()</span>
             <span class="n">handler_config</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="p">{})</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">handler_config</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">transformation</span><span class="p">,</span> <span class="s2">&quot;configure&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">handler_config</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">transformation</span><span class="p">,</span> <span class="s2">"configure"</span><span class="p">):</span>
                 <span class="n">transformation</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">handler_config</span><span class="p">)</span>
             <span class="n">transformations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">transformation</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">transformations</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_context_enabled</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">metadata</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-        <span class="n">format_key</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;format_key&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-        <span class="n">reader_class</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;reader_class&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="n">format_key</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"format_key"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="n">reader_class</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"reader_class"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span>
         <span class="n">reader_groups</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_reader_groups</span><span class="p">(</span><span class="n">metadata</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">format_key</span> <span class="ow">and</span> <span class="n">format_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_disabled_formats</span><span class="p">:</span>
@@ -258,16 +258,16 @@
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_reader_groups</span><span class="p">(</span><span class="n">metadata</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
         <span class="n">groups</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
-        <span class="n">raw_groups</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;reader_groups&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;reader_group&quot;</span><span class="p">)</span>
+        <span class="n">raw_groups</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"reader_groups"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"reader_group"</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw_groups</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="n">groups</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">raw_groups</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw_groups</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
             <span class="n">groups</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">item</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">raw_groups</span> <span class="k">if</span> <span class="n">item</span><span class="p">)</span>
 
-        <span class="n">format_key</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;format_key&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="n">format_key</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"format_key"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">format_key</span><span class="p">:</span>
             <span class="n">groups</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">format_key</span><span class="p">)</span>
-            <span class="n">groups</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">format_key</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="n">groups</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">format_key</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
         <span class="k">return</span> <span class="p">{</span><span class="n">group</span> <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">groups</span> <span class="k">if</span> <span class="n">group</span><span class="p">}</span>
 
     <span class="nd">@staticmethod</span>
@@ -290,7 +290,7 @@
 
 
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;TransformationStage&quot;</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"TransformationStage"</span><span class="p">]</span>
 </pre></div>
 
            </div>

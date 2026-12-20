@@ -503,28 +503,28 @@ or <cite>seasenselib plot &lt;plotter-key&gt; -h</cite> in the CLI to see availa
 <p class="rubric">Examples</p>
 <p>Create a T-S diagram:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">seasenselib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ssl</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">ds</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">&#39;ctd_profile.cnv&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">ssl</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s1">&#39;ts-diagram&#39;</span><span class="p">,</span> <span class="n">ds</span><span class="p">,</span> <span class="n">dot_size</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">colormap</span><span class="o">=</span><span class="s1">&#39;viridis&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ds</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s1">'ctd_profile.cnv'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ssl</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s1">'ts-diagram'</span><span class="p">,</span> <span class="n">ds</span><span class="p">,</span> <span class="n">dot_size</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">colormap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Create a time series plot:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ssl</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s1">&#39;time-series&#39;</span><span class="p">,</span> <span class="n">ds</span><span class="p">,</span> <span class="n">parameter_names</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;temperature&#39;</span><span class="p">],</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ssl</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s1">'time-series'</span><span class="p">,</span> <span class="n">ds</span><span class="p">,</span> <span class="n">parameter_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'temperature'</span><span class="p">],</span>
 <span class="gp">... </span>         <span class="n">ylim_min</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">ylim_max</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Create a multi-parameter time series with dual axes:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ssl</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s1">&#39;time-series&#39;</span><span class="p">,</span> <span class="n">ds</span><span class="p">,</span>
-<span class="gp">... </span>         <span class="n">parameter_names</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;temperature&#39;</span><span class="p">,</span> <span class="s1">&#39;salinity&#39;</span><span class="p">],</span>
-<span class="gp">... </span>         <span class="n">dual_axis</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="s1">&#39;blue&#39;</span><span class="p">])</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ssl</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s1">'time-series'</span><span class="p">,</span> <span class="n">ds</span><span class="p">,</span>
+<span class="gp">... </span>         <span class="n">parameter_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'temperature'</span><span class="p">,</span> <span class="s1">'salinity'</span><span class="p">],</span>
+<span class="gp">... </span>         <span class="n">dual_axis</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="p">[</span><span class="s1">'red'</span><span class="p">,</span> <span class="s1">'blue'</span><span class="p">])</span>
 </pre></div>
 </div>
 <p>Create a vertical profile and save to file:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ssl</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s1">&#39;vertical-profile&#39;</span><span class="p">,</span> <span class="n">ds</span><span class="p">,</span> <span class="n">output_file</span><span class="o">=</span><span class="s1">&#39;profile.png&#39;</span><span class="p">,</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ssl</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s1">'vertical-profile'</span><span class="p">,</span> <span class="n">ds</span><span class="p">,</span> <span class="n">output_file</span><span class="o">=</span><span class="s1">'profile.png'</span><span class="p">,</span>
 <span class="gp">... </span>         <span class="n">dot_size</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">show_grid</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Use a plugin plotter:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ssl</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s1">&#39;histogram&#39;</span><span class="p">,</span> <span class="n">ds</span><span class="p">,</span> <span class="n">parameter_names</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;temperature&#39;</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ssl</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s1">'histogram'</span><span class="p">,</span> <span class="n">ds</span><span class="p">,</span> <span class="n">parameter_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'temperature'</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>List all available plotters:</p>
@@ -759,7 +759,7 @@ nc_data = nc_reader.data</p>
 <p>Abstract super class for reading sensor data.</p>
 <p>Must be subclassed to implement specific file format readers.</p>
 <p>This class supports the context manager protocol for automatic resource cleanup:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">SomeReader</span><span class="p">(</span><span class="s1">&#39;data.cnv&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">reader</span><span class="p">:</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">SomeReader</span><span class="p">(</span><span class="s1">'data.cnv'</span><span class="p">)</span> <span class="k">as</span> <span class="n">reader</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="n">ds</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">data</span>
 <span class="gp">... </span>    <span class="c1"># process data</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># data automatically released</span>
@@ -938,7 +938,7 @@ lazily on first access - subsequent accesses return the cached dataset.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">reader</span> <span class="o">=</span> <span class="n">SomeReader</span><span class="p">(</span><span class="s1">&#39;data.cnv&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">reader</span> <span class="o">=</span> <span class="n">SomeReader</span><span class="p">(</span><span class="s1">'data.cnv'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">is_loaded</span><span class="p">)</span>  <span class="c1"># False - not loaded yet</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ds</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">data</span>  <span class="c1"># Triggers lazy load</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">is_loaded</span><span class="p">)</span>  <span class="c1"># True - now loaded</span>
@@ -1035,9 +1035,9 @@ variable name patterns. Empty dict means no format-specific mappings.</p>
 <span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">format_mappings</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
 <span class="gp">... </span>        <span class="kn">import</span><span class="w"> </span><span class="nn">seasenselib.parameters</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">params</span>
 <span class="gp">... </span>        <span class="k">return</span> <span class="p">{</span>
-<span class="gp">... </span>            <span class="n">params</span><span class="o">.</span><span class="n">TEMPERATURE</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;t090C&#39;</span><span class="p">,</span> <span class="s1">&#39;t068&#39;</span><span class="p">,</span> <span class="s1">&#39;tv290C&#39;</span><span class="p">],</span>
-<span class="gp">... </span>            <span class="n">params</span><span class="o">.</span><span class="n">SALINITY</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;sal00&#39;</span><span class="p">,</span> <span class="s1">&#39;sal11&#39;</span><span class="p">],</span>
-<span class="gp">... </span>            <span class="n">params</span><span class="o">.</span><span class="n">CONDUCTIVITY</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;c0mS/cm&#39;</span><span class="p">,</span> <span class="s1">&#39;c0S/m&#39;</span><span class="p">]</span>
+<span class="gp">... </span>            <span class="n">params</span><span class="o">.</span><span class="n">TEMPERATURE</span><span class="p">:</span> <span class="p">[</span><span class="s1">'t090C'</span><span class="p">,</span> <span class="s1">'t068'</span><span class="p">,</span> <span class="s1">'tv290C'</span><span class="p">],</span>
+<span class="gp">... </span>            <span class="n">params</span><span class="o">.</span><span class="n">SALINITY</span><span class="p">:</span> <span class="p">[</span><span class="s1">'sal00'</span><span class="p">,</span> <span class="s1">'sal11'</span><span class="p">],</span>
+<span class="gp">... </span>            <span class="n">params</span><span class="o">.</span><span class="n">CONDUCTIVITY</span><span class="p">:</span> <span class="p">[</span><span class="s1">'c0mS/cm'</span><span class="p">,</span> <span class="s1">'c0S/m'</span><span class="p">]</span>
 <span class="gp">... </span>        <span class="p">}</span>
 </pre></div>
 </div>
@@ -1133,7 +1133,7 @@ This method will be removed in version 1.0.0.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">reader</span> <span class="o">=</span> <span class="n">SomeReader</span><span class="p">(</span><span class="s1">&#39;data.cnv&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">reader</span> <span class="o">=</span> <span class="n">SomeReader</span><span class="p">(</span><span class="s1">'data.cnv'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">is_loaded</span><span class="p">)</span>  <span class="c1"># False until data property is accessed</span>
 </pre></div>
 </div>
@@ -1178,15 +1178,15 @@ access the <cite>data</cite> property and inspect the xarray Dataset directly.</
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">reader</span> <span class="o">=</span> <span class="n">SomeReader</span><span class="p">(</span><span class="s1">&#39;data.cnv&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;File: </span><span class="si">{</span><span class="n">reader</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">&#39;file_name&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Size: </span><span class="si">{</span><span class="n">reader</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">&#39;file_size_human&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Format: </span><span class="si">{</span><span class="n">reader</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">&#39;format_name&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">reader</span> <span class="o">=</span> <span class="n">SomeReader</span><span class="p">(</span><span class="s1">'data.cnv'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"File: </span><span class="si">{</span><span class="n">reader</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">'file_name'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Size: </span><span class="si">{</span><span class="n">reader</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">'file_size_human'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Format: </span><span class="si">{</span><span class="n">reader</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">'format_name'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># For dataset info, use reader.data:</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ds</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">data</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Variables: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">data_vars</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Dimensions: </span><span class="si">{</span><span class="nb">dict</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">dims</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Variables: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">data_vars</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Dimensions: </span><span class="si">{</span><span class="nb">dict</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">dims</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1249,7 +1249,7 @@ property is next accessed (for lazy-loading readers) or you may
 need to create a new reader instance (for eager-loading readers).</p>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">reader</span> <span class="o">=</span> <span class="n">SomeReader</span><span class="p">(</span><span class="s1">&#39;data.cnv&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">reader</span> <span class="o">=</span> <span class="n">SomeReader</span><span class="p">(</span><span class="s1">'data.cnv'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">reader</span><span class="o">.</span><span class="n">reload</span><span class="p">()</span>  <span class="c1"># Clear cached data</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ds</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">data</span>  <span class="c1"># Re-read from file (lazy loading)</span>
 </pre></div>
@@ -1341,12 +1341,12 @@ trailing whitespace and malformed lines that cause pycnv errors.</p>
 
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Default behavior (auto-fix enabled)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">reader</span> <span class="o">=</span> <span class="n">SbeCnvReader</span><span class="p">(</span><span class="s1">&#39;mooring_data.cnv&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">reader</span> <span class="o">=</span> <span class="n">SbeCnvReader</span><span class="p">(</span><span class="s1">'mooring_data.cnv'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ds</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">data</span>
 </pre></div>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Disable file sanitization (stricter parsing)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">reader</span> <span class="o">=</span> <span class="n">SbeCnvReader</span><span class="p">(</span><span class="s1">&#39;data.cnv&#39;</span><span class="p">,</span> <span class="n">sanitize_input</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">reader</span> <span class="o">=</span> <span class="n">SbeCnvReader</span><span class="p">(</span><span class="s1">'data.cnv'</span><span class="p">,</span> <span class="n">sanitize_input</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
 <dl class="py method">
@@ -2178,9 +2178,9 @@ variable name patterns. Empty dict means no format-specific mappings.</p>
 <span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">format_mappings</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
 <span class="gp">... </span>        <span class="kn">import</span><span class="w"> </span><span class="nn">seasenselib.parameters</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">params</span>
 <span class="gp">... </span>        <span class="k">return</span> <span class="p">{</span>
-<span class="gp">... </span>            <span class="n">params</span><span class="o">.</span><span class="n">TEMPERATURE</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;t090C&#39;</span><span class="p">,</span> <span class="s1">&#39;t068&#39;</span><span class="p">,</span> <span class="s1">&#39;tv290C&#39;</span><span class="p">],</span>
-<span class="gp">... </span>            <span class="n">params</span><span class="o">.</span><span class="n">SALINITY</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;sal00&#39;</span><span class="p">,</span> <span class="s1">&#39;sal11&#39;</span><span class="p">],</span>
-<span class="gp">... </span>            <span class="n">params</span><span class="o">.</span><span class="n">CONDUCTIVITY</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;c0mS/cm&#39;</span><span class="p">,</span> <span class="s1">&#39;c0S/m&#39;</span><span class="p">]</span>
+<span class="gp">... </span>            <span class="n">params</span><span class="o">.</span><span class="n">TEMPERATURE</span><span class="p">:</span> <span class="p">[</span><span class="s1">'t090C'</span><span class="p">,</span> <span class="s1">'t068'</span><span class="p">,</span> <span class="s1">'tv290C'</span><span class="p">],</span>
+<span class="gp">... </span>            <span class="n">params</span><span class="o">.</span><span class="n">SALINITY</span><span class="p">:</span> <span class="p">[</span><span class="s1">'sal00'</span><span class="p">,</span> <span class="s1">'sal11'</span><span class="p">],</span>
+<span class="gp">... </span>            <span class="n">params</span><span class="o">.</span><span class="n">CONDUCTIVITY</span><span class="p">:</span> <span class="p">[</span><span class="s1">'c0mS/cm'</span><span class="p">,</span> <span class="s1">'c0S/m'</span><span class="p">]</span>
 <span class="gp">... </span>        <span class="p">}</span>
 </pre></div>
 </div>
@@ -3835,7 +3835,7 @@ All concrete writer classes should inherit from this class and implement
 the write method.</p>
 <p>This class supports the context manager protocol for automatic resource cleanup:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">SomeWriter</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span> <span class="k">as</span> <span class="n">writer</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="n">writer</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;output.nc&#39;</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">writer</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'output.nc'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># resources automatically cleaned up</span>
 </pre></div>
 </div>
@@ -5688,8 +5688,8 @@ If None, uses the TIME parameter.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">({</span><span class="s1">&#39;t090C&#39;</span><span class="p">:</span> <span class="p">([</span><span class="s1">&#39;time&#39;</span><span class="p">],</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">])})</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;source&#39;</span><span class="p">:</span> <span class="s1">&#39;test.cnv&#39;</span><span class="p">})</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">({</span><span class="s1">'t090C'</span><span class="p">:</span> <span class="p">([</span><span class="s1">'time'</span><span class="p">],</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">])})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="p">{</span><span class="s1">'source'</span><span class="p">:</span> <span class="s1">'test.cnv'</span><span class="p">})</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -5727,12 +5727,12 @@ Stages are executed in the order defined by the pipeline configuration.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">MyStage</span><span class="p">(</span><span class="n">Stage</span><span class="p">):</span>
 <span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="gp">... </span>        <span class="k">return</span> <span class="s2">&quot;my_stage&quot;</span>
+<span class="gp">... </span>        <span class="k">return</span> <span class="s2">"my_stage"</span>
 <span class="gp">...</span>
 <span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">process</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="n">StageContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StageContext</span><span class="p">:</span>
 <span class="gp">... </span>        <span class="c1"># Add a new variable</span>
-<span class="gp">... </span>        <span class="n">context</span><span class="o">.</span><span class="n">dataset</span><span class="p">[</span><span class="s1">&#39;new_var&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">dataset</span><span class="p">[</span><span class="s1">&#39;temp&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mi">2</span>
-<span class="gp">... </span>        <span class="n">context</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">&#39;my_stage_applied&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="gp">... </span>        <span class="n">context</span><span class="o">.</span><span class="n">dataset</span><span class="p">[</span><span class="s1">'new_var'</span><span class="p">]</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">dataset</span><span class="p">[</span><span class="s1">'temp'</span><span class="p">]</span> <span class="o">*</span> <span class="mi">2</span>
+<span class="gp">... </span>        <span class="n">context</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">'my_stage_applied'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
 <span class="gp">... </span>        <span class="k">return</span> <span class="n">context</span>
 </pre></div>
 </div>
@@ -5760,7 +5760,7 @@ False, the stage is skipped.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">can_process</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="n">StageContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="c1"># Only process if temperature variable exists</span>
-<span class="gp">... </span>    <span class="k">return</span> <span class="s1">&#39;temperature&#39;</span> <span class="ow">in</span> <span class="n">context</span><span class="o">.</span><span class="n">dataset</span><span class="o">.</span><span class="n">data_vars</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="s1">'temperature'</span> <span class="ow">in</span> <span class="n">context</span><span class="o">.</span><span class="n">dataset</span><span class="o">.</span><span class="n">data_vars</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -5779,11 +5779,11 @@ Override this to support layer-specific configuration.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">MyStage</span><span class="p">(</span><span class="n">Stage</span><span class="p">):</span>
 <span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="gp">... </span>        <span class="bp">self</span><span class="o">.</span><span class="n">option</span> <span class="o">=</span> <span class="s2">&quot;default&quot;</span>
+<span class="gp">... </span>        <span class="bp">self</span><span class="o">.</span><span class="n">option</span> <span class="o">=</span> <span class="s2">"default"</span>
 <span class="gp">...</span>
 <span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">configure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="gp">... </span>        <span class="k">if</span> <span class="s1">&#39;option&#39;</span> <span class="ow">in</span> <span class="n">config</span><span class="p">:</span>
-<span class="gp">... </span>            <span class="bp">self</span><span class="o">.</span><span class="n">option</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s1">&#39;option&#39;</span><span class="p">]</span>
+<span class="gp">... </span>        <span class="k">if</span> <span class="s1">'option'</span> <span class="ow">in</span> <span class="n">config</span><span class="p">:</span>
+<span class="gp">... </span>            <span class="bp">self</span><span class="o">.</span><span class="n">option</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s1">'option'</span><span class="p">]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -5868,9 +5868,9 @@ here that may be useful for subsequent stages or for users.</p>
 
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">({</span><span class="s1">&#39;temp&#39;</span><span class="p">:</span> <span class="p">([</span><span class="s1">&#39;time&#39;</span><span class="p">],</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">])})</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">context</span> <span class="o">=</span> <span class="n">StageContext</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;source&#39;</span><span class="p">:</span> <span class="s1">&#39;test.cnv&#39;</span><span class="p">})</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">context</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">&#39;variables_mapped&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;temp&#39;</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">({</span><span class="s1">'temp'</span><span class="p">:</span> <span class="p">([</span><span class="s1">'time'</span><span class="p">],</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">])})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">context</span> <span class="o">=</span> <span class="n">StageContext</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="p">{</span><span class="s1">'source'</span><span class="p">:</span> <span class="s1">'test.cnv'</span><span class="p">})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">context</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">'variables_mapped'</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'temp'</span><span class="p">]</span>
 </pre></div>
 </div>
 <dl class="py method">
@@ -5930,7 +5930,7 @@ False, the stage is skipped.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">can_process</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="n">StageContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="c1"># Only process if temperature variable exists</span>
-<span class="gp">... </span>    <span class="k">return</span> <span class="s1">&#39;temperature&#39;</span> <span class="ow">in</span> <span class="n">context</span><span class="o">.</span><span class="n">dataset</span><span class="o">.</span><span class="n">data_vars</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="s1">'temperature'</span> <span class="ow">in</span> <span class="n">context</span><span class="o">.</span><span class="n">dataset</span><span class="o">.</span><span class="n">data_vars</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -5949,11 +5949,11 @@ Override this to support layer-specific configuration.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">MyStage</span><span class="p">(</span><span class="n">Stage</span><span class="p">):</span>
 <span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="gp">... </span>        <span class="bp">self</span><span class="o">.</span><span class="n">option</span> <span class="o">=</span> <span class="s2">&quot;default&quot;</span>
+<span class="gp">... </span>        <span class="bp">self</span><span class="o">.</span><span class="n">option</span> <span class="o">=</span> <span class="s2">"default"</span>
 <span class="gp">...</span>
 <span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">configure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="gp">... </span>        <span class="k">if</span> <span class="s1">&#39;option&#39;</span> <span class="ow">in</span> <span class="n">config</span><span class="p">:</span>
-<span class="gp">... </span>            <span class="bp">self</span><span class="o">.</span><span class="n">option</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s1">&#39;option&#39;</span><span class="p">]</span>
+<span class="gp">... </span>        <span class="k">if</span> <span class="s1">'option'</span> <span class="ow">in</span> <span class="n">config</span><span class="p">:</span>
+<span class="gp">... </span>            <span class="bp">self</span><span class="o">.</span><span class="n">option</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s1">'option'</span><span class="p">]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -6019,14 +6019,14 @@ with the updated dataset.</p>
 - Built programmatically</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">config</span> <span class="o">=</span> <span class="n">PipelineConfig</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">config</span><span class="o">.</span><span class="n">add_stage</span><span class="p">(</span><span class="s1">&#39;mapping&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">config</span><span class="o">.</span><span class="n">add_stage</span><span class="p">(</span><span class="s1">&#39;metadata_enrichment&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">config</span><span class="o">.</span><span class="n">add_stage</span><span class="p">(</span><span class="s1">'mapping'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">config</span><span class="o">.</span><span class="n">add_stage</span><span class="p">(</span><span class="s1">'metadata_enrichment'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># Or from dict</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">config</span> <span class="o">=</span> <span class="n">PipelineConfig</span><span class="o">.</span><span class="n">from_dict</span><span class="p">({</span>
-<span class="gp">... </span>    <span class="s1">&#39;stages&#39;</span><span class="p">:</span> <span class="p">[</span>
-<span class="gp">... </span>        <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;mapping&#39;</span><span class="p">},</span>
-<span class="gp">... </span>        <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;metadata_enrichment&#39;</span><span class="p">},</span>
+<span class="gp">... </span>    <span class="s1">'stages'</span><span class="p">:</span> <span class="p">[</span>
+<span class="gp">... </span>        <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'mapping'</span><span class="p">},</span>
+<span class="gp">... </span>        <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'metadata_enrichment'</span><span class="p">},</span>
 <span class="gp">... </span>    <span class="p">]</span>
 <span class="gp">... </span><span class="p">})</span>
 </pre></div>
