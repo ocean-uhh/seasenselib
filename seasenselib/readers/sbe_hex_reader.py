@@ -1203,8 +1203,13 @@ def read_xmlcon(path: Union[str, Path]) -> XmlconMap:
             )
 
         elif tag == "PressureSensor":
-            ad590m = child.findtext("AD590M")
-            ad590b = child.findtext("AD590B")
+            # AD590M/AD590B are optional in the xmlcon; when absent, the
+            # seabirdscientific dataclass defaults apply.
+            ad590 = {
+                key: float(child.findtext(tag_name))
+                for key, tag_name in (("ad590m", "AD590M"), ("ad590b", "AD590B"))
+                if child.findtext(tag_name) is not None
+            }
             coefs = PressureDigiquartzCoefficients(
                 c1=float(child.findtext("C1")),
                 c2=float(child.findtext("C2")),
@@ -1216,8 +1221,7 @@ def read_xmlcon(path: Union[str, Path]) -> XmlconMap:
                 t3=float(child.findtext("T3")),
                 t4=float(child.findtext("T4")),
                 t5=float(child.findtext("T5")),
-                AD590M=float(ad590m) if ad590m is not None else None,
-                AD590B=float(ad590b) if ad590b is not None else None,
+                **ad590,
             )
             sensors[channel_key] = SensorInfo(
                 sensor_type="pressure",
@@ -1567,12 +1571,13 @@ def sbe911_hex_reader(
         raise ValueError(
             "No primary conductivity sensor at frequency channel 1 in channel map."
         )
-    # convert_conductivity with scalar=1.0 returns mS/cm for 911+ frequency input.
     cond_primary = conv.convert_conductivity(
         conductivity_count=raw["conductivity"].values,
         temperature=temp_primary,
         pressure=pressure,
         coefs=c1_info.coefficients,
+        instrument_type=_id.InstrumentType.SBE911Plus,
+        units="mS/cm",
     )
     _median_cond = float(np.median(cond_primary[np.isfinite(cond_primary)]))
     if not (10.0 < _median_cond < 1000.0):
@@ -1610,6 +1615,8 @@ def sbe911_hex_reader(
             temperature=data_vars["temp2"][1],
             pressure=pressure,
             coefs=c2_info.coefficients,
+            instrument_type=_id.InstrumentType.SBE911Plus,
+            units="mS/cm",
         )
         _median_cond2 = float(np.median(cond_secondary[np.isfinite(cond_secondary)]))
         if not (10.0 < _median_cond2 < 1000.0):
@@ -2279,8 +2286,10 @@ def sbe37_hex_reader(
                 temperature=temp_values,
                 pressure=pressure_values,
                 coefs=cond_coefs,
+                instrument_type=instrument_type,
+                units="S/m",
             )
-            # convert_conductivity returns S/m for SBE37; pipeline normalises to mS cm-1.
+            # SBE37 conductivity is kept in S/m here; the pipeline normalises to mS cm-1.
             _median_cond37 = float(np.median(conductivity[np.isfinite(conductivity)]))
             if not (0.5 < _median_cond37 < 10.0):
                 warnings.warn(

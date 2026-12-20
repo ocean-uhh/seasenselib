@@ -4,7 +4,7 @@ Installation
 Requirements
 ------------
 
-SeaSenseLib requires Python 3.10 or later and depends on several scientific Python packages, all of which are installed automatically by ``pip``:
+SeaSenseLib requires Python 3.11 or later and depends on several scientific Python packages, all of which are installed automatically by ``pip``:
 
 * **Core data handling**: xarray, pandas, numpy, scipy
 * **File format support**: netcdf4, pycnv, pyrsktools, seabirdscientific, mhkit (with the ``dolfyn`` extra, for Nortek/RDI raw data)
@@ -13,13 +13,13 @@ SeaSenseLib requires Python 3.10 or later and depends on several scientific Pyth
 
 You do not need to install these individually — they come with SeaSenseLib.
 
-If you are new to Python, first check that Python 3.10+ is available:
+If you are new to Python, first check that Python 3.11+ is available:
 
 .. code-block:: bash
 
    python3 --version
 
-If it reports a version below 3.10 (or the command is not found), install a current Python from `python.org <https://www.python.org/downloads/>`_ or via a distribution such as Miniconda (see below) before continuing.
+If it reports a version below 3.11 (or the command is not found), install a current Python from `python.org <https://www.python.org/downloads/>`_ or via a distribution such as Miniconda (see below) before continuing.
 
 Install from PyPI
 -----------------
@@ -99,7 +99,7 @@ If you want to contribute to the project or modify the code, follow these steps:
 
 **Using the conda environment file:**
 
-For development with conda, the repository provides an ``environment.yml`` that creates an environment named ``seasenselib`` with Python (3.10–3.13), ``gsw``, ``pandoc``, and all runtime and development dependencies:
+For development with conda, the repository provides an ``environment.yml`` that creates an environment named ``seasenselib`` with Python (3.11–3.13), ``gsw``, ``pandoc``, and all runtime and development dependencies:
 
 .. code-block:: bash
 
@@ -172,7 +172,7 @@ Troubleshooting
 
 2. **Permission errors**: On some systems, you may need to use ``pip install --user`` to install packages in your user directory.
 
-3. **Python version**: Ensure you're using Python 3.10 or later:
+3. **Python version**: Ensure you're using Python 3.11 or later:
 
    .. code-block:: bash
 

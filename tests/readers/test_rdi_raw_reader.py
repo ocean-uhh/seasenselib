@@ -561,3 +561,20 @@ def test_rdi_example_can_be_written_to_netcdf_when_mhkit_is_available(tmp_path):
     with xr.open_dataset(output) as written:
         assert "time" in written.coords
         assert "vel" in written.data_vars
+
+
+# First 20 ensembles of an RDI Workhorse recording (s/n 16975, mooring dsK1,
+# May-July 2026), cut at an ensemble boundary from the recovered .000 file.
+_DSK1_RDI = Path(__file__).parent / "fixtures" / "dsK1_1_2026_16975_first20.000"
+
+
+def test_rdi_raw_reader_output_writes_to_netcdf(tmp_path):
+    """Decoded time keeps no ``units`` attribute, so the dataset writes to netCDF."""
+    pytest.importorskip("mhkit")
+    ds = RdiRawReader(str(_DSK1_RDI)).data
+    assert "units" not in ds["time"].attrs
+    assert ds["time"].attrs["original_units"] == "seconds since 1970-01-01 00:00:00"
+    out = tmp_path / "rdi.nc"
+    ds.to_netcdf(out)
+    with xr.open_dataset(out, engine="netcdf4") as back:
+        np.testing.assert_array_equal(back["time"].values, ds["time"].values)

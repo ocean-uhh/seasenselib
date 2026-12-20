@@ -14,6 +14,7 @@ import xarray as xr
 
 import seasenselib.parameters as params
 from .base import AbstractReader
+from .utils.dataset_processor import DatasetProcessor
 
 
 logger = logging.getLogger(__name__)
@@ -429,6 +430,7 @@ class RdiRawReader(AbstractReader):
     def _annotate_decoded_dataset(self, ds: xr.Dataset) -> xr.Dataset:
         """Add SeaSenseLib provenance and conservative metadata defaults."""
         ds = self._rename_configuration_fields(ds)
+        DatasetProcessor.move_datetime_serialization_attrs(ds)
 
         for variable_name, attrs in _RDI_ATTR_DEFAULTS.items():
             if variable_name not in ds:
