@@ -1,0 +1,351 @@
+* Sea-Bird SBE19plus  Data File:
+* FileName = E:\Praktikum2013\lp04.hex
+* Software version 2.2.6
+* Temperature SN = 7321
+* Conductivity SN = 7321
+* System UpLoad Time = May 13 2013 16:26:52
+* <ApplicationData>
+* <Seaterm232>
+* <SoftwareVersion>2.2.6</SoftwareVersion>
+* <BuildDate>05-Mar-2013</BuildDate>
+* </Seaterm232>
+* </ApplicationData>
+* <InstrumentState>
+* <HardwareData DeviceType='SBE19plus' SerialNumber='01907321'>
+*    <Manufacturer>Sea-Bird Electronics, Inc.</Manufacturer>
+*    <FirmwareVersion>2.5.2</FirmwareVersion>
+*    <FirmwareDate>12 Mar 2013 11:50</FirmwareDate>
+*    <CommandSetVersion>1.3</CommandSetVersion>
+*    <PCBAssembly PCBSerialNum='54623' AssemblyNum='41054H'/>
+*    <PCBAssembly PCBSerialNum='54122' AssemblyNum='41580B'/>
+*    <PCBAssembly PCBSerialNum='53995' AssemblyNum='41606'/>
+*    <PCBAssembly PCBSerialNum='55594' AssemblyNum='41059D'/>
+*    <MfgDate>29-MAR-2013</MfgDate>
+*    <InternalSensors>
+*       <Sensor id='Main Temperature'>
+*          <type>temperature0</type>
+*          <SerialNumber>01907321</SerialNumber>
+*       </Sensor>
+*       <Sensor id='Main Conductivity'>
+*          <type>conductivity-0</type>
+*          <SerialNumber>01907321</SerialNumber>
+*       </Sensor>
+*       <Sensor id='Main Pressure'>
+*          <type>strain-0</type>
+*          <SerialNumber>3830745</SerialNumber>
+*       </Sensor>
+*    </InternalSensors>
+*    <ExternalSensors>
+*       <Sensor id='volt 0'>
+*          <type>SBE 43 OXY</type>
+*          <SerialNumber>432601</SerialNumber>
+*       </Sensor>
+*       <Sensor id='volt 1'>
+*          <type>not assigned</type>
+*          <SerialNumber>not assigned</SerialNumber>
+*       </Sensor>
+*       <Sensor id='volt 2'>
+*          <type>ECO-FLNTURT CHL</type>
+*          <SerialNumber>FLNTURT-2667</SerialNumber>
+*       </Sensor>
+*       <Sensor id='volt 3'>
+*          <type>ECO-FLNTURT TURB</type>
+*          <SerialNumber>FLNTURT-2667</SerialNumber>
+*       </Sensor>
+*       <Sensor id='volt 4'>
+*          <type>not assigned</type>
+*          <SerialNumber>not assigned</SerialNumber>
+*       </Sensor>
+*       <Sensor id='volt 5'>
+*          <type>not assigned</type>
+*          <SerialNumber>not assigned</SerialNumber>
+*       </Sensor>
+*       <Sensor id='serial'>
+*          <type>not assigned</type>
+*          <SerialNumber>not assigned</SerialNumber>
+*       </Sensor>
+*    </ExternalSensors>
+* </HardwareData>
+* <StatusData DeviceType='SBE19plus' SerialNumber='01907321'>
+*    <DateTime>2013-05-13T14:25:27</DateTime>
+*    <LoggingState>not logging</LoggingState>
+*    <EventSummary numEvents='0'/>
+*    <Power>
+*       <vMain>13.5</vMain>
+*       <vLith>8.4</vLith>
+*       <iMain>61.9</iMain>
+*       <iPump>83.9</iPump>
+*       <iExt01> 4.9</iExt01>
+*       <iExt2345>27.3</iExt2345>
+*    </Power>
+*    <MemorySummary>
+*       <Bytes>88536</Bytes>
+*       <Samples>5208</Samples>
+*       <SamplesFree>3865271</SamplesFree>
+*       <SampleLength>17</SampleLength>
+*       <Profiles>5</Profiles>
+*    </MemorySummary>
+* </StatusData>
+* <ConfigurationData DeviceType='SBE19plus' SerialNumber='01907321'>
+*    <ProfileMode>
+*       <ScansToAverage>1</ScansToAverage>
+*       <MinimumCondFreq>3228</MinimumCondFreq>
+*       <PumpDelay>0</PumpDelay>
+*       <AutoRun>no</AutoRun>
+*       <IgnoreSwitch>no</IgnoreSwitch>
+*    </ProfileMode>
+*    <Battery>
+*       <Type>alkaline</Type>
+*       <CutOff>7.5</CutOff>
+*    </Battery>
+*    <DataChannels>
+*       <ExtVolt0>yes</ExtVolt0>
+*       <ExtVolt1>no</ExtVolt1>
+*       <ExtVolt2>yes</ExtVolt2>
+*       <ExtVolt3>yes</ExtVolt3>
+*       <ExtVolt4>no</ExtVolt4>
+*       <ExtVolt5>no</ExtVolt5>
+*       <SBE38>no</SBE38>
+*       <WETLABS>no</WETLABS>
+*       <OPTODE>no</OPTODE>
+*       <SBE63>no</SBE63>
+*       <GTD>no</GTD>
+*    </DataChannels>
+*    <EchoCharacters>yes</EchoCharacters>
+*    <OutputExecutedTag>yes</OutputExecutedTag>
+*    <OutputFormat>raw HEX</OutputFormat>
+* </ConfigurationData>
+* <CalibrationCoefficients DeviceType='SBE19plus' SerialNumber='01907321'>
+*    <Calibration format='TEMP1' id='Main Temperature'>
+*       <SerialNum>01907321</SerialNum>
+*       <CalDate>19-Apr-13</CalDate>
+*       <TA0>1.274250e-03</TA0>
+*       <TA1>2.711930e-04</TA1>
+*       <TA2>-9.818442e-07</TA2>
+*       <TA3>1.745792e-07</TA3>
+*       <TOFFSET>0.000000e+00</TOFFSET>
+*    </Calibration>
+*    <Calibration format='WBCOND0' id='Main Conductivity'>
+*       <SerialNum>01907321</SerialNum>
+*       <CalDate>19-Apr-13</CalDate>
+*       <G>-9.698820e-01</G>
+*       <H>1.308425e-01</H>
+*       <I>-3.009542e-04</I>
+*       <J>3.899377e-05</J>
+*       <CPCOR>-9.570000e-08</CPCOR>
+*       <CTCOR>3.250000e-06</CTCOR>
+*       <CSLOPE>1.000000e+00</CSLOPE>
+*    </Calibration>
+*    <Calibration format='STRAIN0' id='Main Pressure'>
+*       <SerialNum>3830745</SerialNum>
+*       <CalDate>11-Apr-13</CalDate>
+*       <PA0>-1.586986e+00</PA0>
+*       <PA1>2.644737e-03</PA1>
+*       <PA2>1.551887e-11</PA2>
+*       <PTCA0>5.256627e+05</PTCA0>
+*       <PTCA1>-4.662673e+01</PTCA1>
+*       <PTCA2>8.546632e-01</PTCA2>
+*       <PTCB0>2.512650e+01</PTCB0>
+*       <PTCB1>-5.000000e-04</PTCB1>
+*       <PTCB2>0.000000e+00</PTCB2>
+*       <PTEMPA0>-6.044749e+01</PTEMPA0>
+*       <PTEMPA1>5.351299e+01</PTEMPA1>
+*       <PTEMPA2>-2.666787e-01</PTEMPA2>
+*       <POFFSET>0.000000e+00</POFFSET>
+*       <PRANGE>8.700000e+02</PRANGE>
+*    </Calibration>
+*    <Calibration format='VOLT0' id='Volt 0'>
+*       <OFFSET>-4.745369e-02</OFFSET>
+*       <SLOPE>1.248820e+00</SLOPE>
+*    </Calibration>
+*    <Calibration format='VOLT0' id='Volt 1'>
+*       <OFFSET>-4.755158e-02</OFFSET>
+*       <SLOPE>1.249298e+00</SLOPE>
+*    </Calibration>
+*    <Calibration format='VOLT0' id='Volt 2'>
+*       <OFFSET>-4.704421e-02</OFFSET>
+*       <SLOPE>1.248665e+00</SLOPE>
+*    </Calibration>
+*    <Calibration format='VOLT0' id='Volt 3'>
+*       <OFFSET>-4.770947e-02</OFFSET>
+*       <SLOPE>1.248327e+00</SLOPE>
+*    </Calibration>
+*    <Calibration format='VOLT0' id='Volt 4'>
+*       <OFFSET>-4.724842e-02</OFFSET>
+*       <SLOPE>1.247527e+00</SLOPE>
+*    </Calibration>
+*    <Calibration format='VOLT0' id='Volt 5'>
+*       <OFFSET>-4.797158e-02</OFFSET>
+*       <SLOPE>1.247900e+00</SLOPE>
+*    </Calibration>
+*    <Calibration format='FREQ0' id='external frequency channel'>
+*       <EXTFREQSF>9.999925e-01</EXTFREQSF>
+*    </Calibration>
+* </CalibrationCoefficients>
+* <EventCounters DeviceType='SBE19plus' SerialNumber='01907321'>
+*    <EventSummary numEvents='0'/>
+* </EventCounters></InstrumentState>
+* <Headers>
+* cast   5 13 May 2013 14:14:51 samples 3267 to 5208, avg = 1, stop = mag switch
+* </Headers><UserHeaderInsert>
+* <![CDATA[
+** FS LUDIWG PRANDTL
+** Praktikum 2013
+** Elbe
+** Test
+* ]]>
+* </UserHeaderInsert>
+# nquan = 8
+# nvalues = 1942                                  
+# units = specified
+# name 0 = prdM: Pressure, Strain Gauge [db]
+# name 1 = tv290C: Temperature [ITS-90, deg C]
+# name 2 = c0S/m: Conductivity [S/m]
+# name 3 = sal00: Salinity, Practical [PSU]
+# name 4 = sbeox0ML/L: Oxygen, SBE 43 [ml/l]
+# name 5 = turbWETntu0: Turbidity, WET Labs ECO [NTU]
+# name 6 = scan: Scan Count
+# name 7 = flag:  0.000e+00
+# span 0 =     -0.077,     19.523                 
+# span 1 =    11.8583,    14.6164                 
+# span 2 =   0.032915,   0.092230                 
+# span 3 =     0.2123,     0.5766                 
+# span 4 =    3.85410,    7.85450                 
+# span 5 =    -6.3856,   114.3459                 
+# span 6 =          1,       1942                 
+# span 7 = 0.0000e+00, 0.0000e+00                 
+# interval = seconds: 0.25
+# start_time = May 13 2013 14:14:51 [Instrument's time stamp, header]
+# bad_flag = -9.990e-29
+# <Sensors count="6" >
+#   <sensor Channel="1" >
+#     <!-- Count, Temperature -->
+#     <TemperatureSensor SensorID="58" >
+#       <SerialNumber>7321</SerialNumber>
+#       <CalibrationDate>19-Apr-13</CalibrationDate>
+#       <A0>1.27425000e-003</A0>
+#       <A1>2.71193000e-004</A1>
+#       <A2>-9.81844100e-007</A2>
+#       <A3>1.74579200e-007</A3>
+#       <Slope>1.00000000</Slope>
+#       <Offset>0.0000</Offset>
+#     </TemperatureSensor>
+#   </sensor>
+#   <sensor Channel="2" >
+#     <!-- Frequency 0, Conductivity -->
+#     <ConductivitySensor SensorID="3" >
+#       <SerialNumber>7321</SerialNumber>
+#       <CalibrationDate>19-Apr-13</CalibrationDate>
+#       <UseG_J>1</UseG_J>
+#       <!-- Cell const and series R are applicable only for wide range sensors. -->
+#       <SeriesR>0.0000</SeriesR>
+#       <CellConst>2000.0000</CellConst>
+#       <ConductivityType>0</ConductivityType>
+#       <Coefficients equation="0" >
+#         <A>0.00000000e+000</A>
+#         <B>0.00000000e+000</B>
+#         <C>0.00000000e+000</C>
+#         <D>0.00000000e+000</D>
+#         <M>0.0</M>
+#         <CPcor>-9.57000000e-008</CPcor>
+#       </Coefficients>
+#       <Coefficients equation="1" >
+#         <G>-9.69882000e-001</G>
+#         <H>1.30842500e-001</H>
+#         <I>-3.00954200e-004</I>
+#         <J>3.89937700e-005</J>
+#         <CPcor>-9.57000000e-008</CPcor>
+#         <CTcor>3.2500e-006</CTcor>
+#         <!-- WBOTC not applicable unless ConductivityType = 1. -->
+#         <WBOTC>0.00000000e+000</WBOTC>
+#       </Coefficients>
+#       <Slope>1.00000000</Slope>
+#       <Offset>0.00000</Offset>
+#     </ConductivitySensor>
+#   </sensor>
+#   <sensor Channel="3" >
+#     <!-- Count, Pressure, Strain Gauge -->
+#     <PressureSensor SensorID="46" >
+#       <SerialNumber>7321</SerialNumber>
+#       <CalibrationDate>11-Apr-13</CalibrationDate>
+#       <PA0>-1.58698634e+000</PA0>
+#       <PA1>2.64473656e-003</PA1>
+#       <PA2>1.55188714e-011</PA2>
+#       <PTEMPA0>-6.04474936e+001</PTEMPA0>
+#       <PTEMPA1>5.35129950e+001</PTEMPA1>
+#       <PTEMPA2>-2.66678730e-001</PTEMPA2>
+#       <PTCA0>5.25662714e+005</PTCA0>
+#       <PTCA1>-4.66267257e+001</PTCA1>
+#       <PTCA2>8.54663158e-001</PTCA2>
+#       <PTCB0>2.51265000e+001</PTCB0>
+#       <PTCB1>-5.00000000e-004</PTCB1>
+#       <PTCB2>0.00000000e+000</PTCB2>
+#       <Offset>0.000000</Offset>
+#     </PressureSensor>
+#   </sensor>
+#   <sensor Channel="4" >
+#     <!-- A/D voltage 0, Oxygen, SBE 43 -->
+#     <OxygenSensor SensorID="38" >
+#       <SerialNumber>2601</SerialNumber>
+#       <CalibrationDate>17-Apr-13</CalibrationDate>
+#       <Use2007Equation>1</Use2007Equation>
+#       <CalibrationCoefficients equation="0" >
+#         <!-- Coefficients for Owens-Millard equation. -->
+#         <Boc>0.0000</Boc>
+#         <Soc>0.0000e+000</Soc>
+#         <offset>0.0000</offset>
+#         <Pcor>0.00e+000</Pcor>
+#         <Tcor>0.0000</Tcor>
+#         <Tau>0.0</Tau>
+#       </CalibrationCoefficients>
+#       <CalibrationCoefficients equation="1" >
+#         <!-- Coefficients for Sea-Bird equation - SBE calibration in 2007 and later. -->
+#         <Soc>4.6051e-001</Soc>
+#         <offset>-0.5409</offset>
+#         <A>-2.7351e-003</A>
+#         <B> 1.4001e-004</B>
+#         <C>-2.5649e-006</C>
+#         <D0> 2.5826e+000</D0>
+#         <D1> 1.92634e-004</D1>
+#         <D2>-4.64803e-002</D2>
+#         <E> 3.6000e-002</E>
+#         <Tau20> 1.5500</Tau20>
+#         <H1>-3.3000e-002</H1>
+#         <H2> 5.0000e+003</H2>
+#         <H3> 1.4500e+003</H3>
+#       </CalibrationCoefficients>
+#     </OxygenSensor>
+#   </sensor>
+#   <sensor Channel="5" >
+#     <!-- A/D voltage 1, Fluorometer, WET Labs ECO-AFL/FL -->
+#     <FluoroWetlabECO_AFL_FL_Sensor SensorID="20" >
+#       <SerialNumber>2667</SerialNumber>
+#       <CalibrationDate>26-Mar-13</CalibrationDate>
+#       <ScaleFactor>5.30000000e+001</ScaleFactor>
+#       <!-- Dark output -->
+#       <Vblank>0.0680</Vblank>
+#     </FluoroWetlabECO_AFL_FL_Sensor>
+#   </sensor>
+#   <sensor Channel="6" >
+#     <!-- A/D voltage 2, Turbidity Meter, WET Labs, ECO-NTU -->
+#     <TurbidityMeter SensorID="67" >
+#       <SerialNumber>2667</SerialNumber>
+#       <CalibrationDate>26-Mar-13</CalibrationDate>
+#       <ScaleFactor>204.000000</ScaleFactor>
+#       <!-- Dark output -->
+#       <DarkVoltage>0.068000</DarkVoltage>
+#     </TurbidityMeter>
+#   </sensor>
+# </Sensors>
+# datcnv_date = May 13 2013 16:28:24, 7.22.5 [datcnv_vars = 7]
+# datcnv_in = E:\Praktikum2013\lp04.hex E:\Praktikum2013\Config\7321.xmlcon
+# datcnv_skipover = 0
+# datcnv_ox_hysteresis_correction = yes
+# datcnv_ox_tau_correction = yes
+# file_type = ascii
+*END*
+     -0.020    11.8587   0.032932     0.2127    7.53006    -1.5452          1  0.000e+00
+     -0.016    11.8583   0.032926     0.2127    7.53348    -1.5918          2  0.000e+00
+     -0.018    11.8586   0.032926     0.2127    7.53313    -1.6074          3  0.000e+00
+     -0.018    11.8592   0.032918     0.2126    7.53204    -1.5763          4  0.000e+00
+     -0.016    11.8600   0.032921     0.2127    7.52827    -1.5607          5  0.000e+00
