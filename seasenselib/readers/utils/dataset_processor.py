@@ -17,6 +17,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from typing import Optional, Callable
 
+import numpy as np
 import xarray as xr
 
 import seasenselib.parameters as params
@@ -106,6 +107,36 @@ class DatasetProcessor:
         ds_sorted.attrs = ds.attrs.copy()
 
         return ds_sorted
+
+    @staticmethod
+    def move_datetime_serialization_attrs(ds: xr.Dataset) -> None:
+        """
+        Move serialization attributes off decoded datetime coordinates, in place.
+
+        A decoder that returns ``datetime64`` coordinates but also leaves
+        ``units`` (e.g. ``"seconds since 1970-01-01 00:00:00"``) or ``calendar``
+        in their attributes makes ``Dataset.to_netcdf`` fail, because xarray
+        sets those keys itself when it encodes the times. They are kept as
+        ``original_units`` and ``original_calendar``.
+
+        Parameters
+        ----------
+        ds : xr.Dataset
+            Dataset whose datetime coordinates are cleaned; modified in place.
+
+        Returns
+        -------
+        None
+        """
+        for coord_name in ds.coords:
+            coord = ds[coord_name]
+            if not np.issubdtype(coord.dtype, np.datetime64):
+                continue
+            attrs = coord.attrs
+            if "units" in attrs:
+                attrs.setdefault("original_units", attrs.pop("units"))
+            if "calendar" in attrs:
+                attrs.setdefault("original_calendar", attrs.pop("calendar"))
 
     @staticmethod
     def rename_parameters(ds: xr.Dataset) -> xr.Dataset:
