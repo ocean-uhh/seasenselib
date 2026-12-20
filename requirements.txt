@@ -9,5 +9,5 @@ netcdf4
 pint
 mhkit[dolfyn]>=1.0.0
 pyrsktools
-seabirdscientific>=1.2.0
+seabirdscientific>=3.1,<4
 setuptools
