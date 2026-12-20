@@ -50,6 +50,24 @@ class TestSbeHexReaderConductivityUnits:
         median = float(np.median(raw_ds["cond"].values))
         assert 0.5 < median < 10.0, f"Expected S/m range (0.5–10), got {median:.3f}"
 
+    def test_raw_values_unchanged_from_seabirdscientific_2(self):
+        """First and last scans equal the output under seabirdscientific 2.7.8.
+
+        The SBE37 conductivity formula is the same in 2.7.8 and 3.x; these values
+        were produced with seasenselib 0.6.2 and seabirdscientific 2.7.8.
+        """
+        self._require_seabird()
+        raw_ds = SbeHexReader(str(_HEX_FIXTURE), use_steps=False).data
+        expected = {
+            "temp": (6.5334393658298495, 4.133462527571226),
+            "press": (403.7895384433013, 1277.7333250110394),
+            "cond": (3.5091152253463016, 3.320252333576338),
+        }
+        for var, (first, last) in expected.items():
+            values = raw_ds[var].values
+            assert values[0] == pytest.approx(first, abs=1e-9), var
+            assert values[-1] == pytest.approx(last, abs=1e-9), var
+
     def test_pipeline_relabels_unit_to_cf_space(self):
         """After pipeline, unit is mS cm-1 (CF space notation)."""
         self._require_seabird()
@@ -697,6 +715,49 @@ def test_sbe911_hex_reader_integration_mixsed2():
 
     # sample_interval attribute recorded
     assert "sample_interval" in ds.attrs
+
+
+_MIXSED2_PRDM = _FIXTURES / "MIXSED2_000_prDM_first500.txt"
+_MSM_XMLCON_AD590M = 1.279290e-002
+_MSM_XMLCON_AD590B = -9.130480e000
+
+
+def test_read_xmlcon_digiquartz_ad590_coefficients():
+    """AD590M/AD590B from the xmlcon reach the Digiquartz coefficient object."""
+    cm = read_xmlcon(_MSM_XMLCON)
+    coefs = cm.sensors[("frequency", 2)].coefficients
+    assert coefs.ad590m == pytest.approx(_MSM_XMLCON_AD590M)
+    assert coefs.ad590b == pytest.approx(_MSM_XMLCON_AD590B)
+
+
+def test_sbe911_pressure_matches_seabird_datcnv_mixsed2():
+    """Median Digiquartz pressure agrees with Sea-Bird's own conversion of the same scans.
+
+    The reference is prDM from SBE Data Processing for the first 500 scans of
+    MIXSED2_000 (WildEdit and a 0.15 s low-pass filter applied, so only the median
+    is compared). seabirdscientific 2.7.8 truncated the AD590 temperature to an
+    integer and was 0.097 dbar off on this cast.
+    """
+    import warnings
+
+    reference = np.loadtxt(_MIXSED2_PRDM, comments="#", skiprows=4)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        ds = sbe911_hex_reader(_MIXSED2_HEX, xmlcon_path=_MIXSED2_XMLCON)
+    assert ds["press"].size == reference.size
+    bias = float(np.median(ds["press"].values - reference))
+    assert abs(bias) < 0.005, f"median pressure offset {bias:.4f} dbar from Sea-Bird DatCnv"
+
+
+def test_sbe911_conductivity_is_mscm_mixsed2():
+    """911plus conductivity is returned in mS/cm, matching Sea-Bird's S/m x 10."""
+    import warnings
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        ds = sbe911_hex_reader(_MIXSED2_HEX, xmlcon_path=_MIXSED2_XMLCON)
+    median = float(np.median(ds["cond"].values))
+    assert 30.0 < median < 45.0, f"Expected mS/cm range, got {median:.3f}"
 
 
 _M104_HEX = f"{_FIXTURE_DIR}/M104_154_01_short.hex"
