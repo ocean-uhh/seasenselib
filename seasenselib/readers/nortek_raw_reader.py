@@ -18,6 +18,7 @@ import xarray as xr
 
 import seasenselib.parameters as params
 from .base import AbstractReader
+from .utils.dataset_processor import DatasetProcessor
 
 
 logger = logging.getLogger(__name__)
@@ -1436,7 +1437,7 @@ class NortekRawReader(AbstractReader):
     def _annotate_decoded_dataset(self, ds: xr.Dataset) -> xr.Dataset:
         """Add SeaSenseLib provenance and conservative metadata defaults."""
         ds = self._rename_non_measurement_fields(ds)
-        self._normalize_time_attrs(ds)
+        DatasetProcessor.move_datetime_serialization_attrs(ds)
 
         for variable_name, attrs in _NORTEK_ATTR_DEFAULTS.items():
             for candidate_name in (variable_name, f"{variable_name}_avg"):
@@ -1523,19 +1524,6 @@ class NortekRawReader(AbstractReader):
                     "nortek_correlation_all_zero",
                 )
         return renamed
-
-    @staticmethod
-    def _normalize_time_attrs(ds: xr.Dataset) -> None:
-        """Move datetime serialization attrs away from xarray-reserved keys."""
-        for coord_name in ds.coords:
-            coord = ds[coord_name]
-            if not np.issubdtype(coord.dtype, np.datetime64):
-                continue
-            attrs = coord.attrs
-            if "units" in attrs:
-                attrs.setdefault("original_units", attrs.pop("units"))
-            if "calendar" in attrs:
-                attrs.setdefault("original_calendar", attrs.pop("calendar"))
 
     @staticmethod
     def _normalize_orientation_standard_names(ds: xr.Dataset) -> None:

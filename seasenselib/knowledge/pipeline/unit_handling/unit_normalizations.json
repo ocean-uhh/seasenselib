@@ -6,6 +6,7 @@
   "ITS-90, deg C": "degC",
   "degree_Celsius": "degC",
   "degrees C": "degC",
+  "°C": "degree_C",
   "dbar": "dbar",
   "decibar": "dbar",
   "PSU": "1",

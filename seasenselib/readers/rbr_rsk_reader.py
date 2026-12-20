@@ -103,6 +103,9 @@ class RbrRskReader(AbstractReader):
                     'rsk_is_measured': channel.isMeasured,
                     'rsk_is_derived': channel.isDerived,
                 }
+                # The file's own units label; the pipeline normalises it.
+                if channel.units:
+                    attrs['units'] = channel.units
                 ds[channel.longName].attrs.update(attrs)
 
         # Store instrument info for metadata extraction
