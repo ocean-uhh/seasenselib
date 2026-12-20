@@ -303,6 +303,55 @@ def test_one_device_on_two_channels_keeps_both_entries():
     assert meta[5]["serial_number"] == meta[6]["serial_number"] == "2667"
 
 
+# A regex-fallback header exercising the cases the fallback used to mishandle:
+# SensorID after another attribute, a whitespace-padded serial, a sensor with
+# neither serial nor SensorID, and a genuinely free channel.
+_REGEX_FALLBACK_HEADER = "\n".join(
+    [
+        '# <Sensors count="3" >',
+        '#   <sensor Channel="1" >',
+        '#     <TurbidityMeter Manufacturer="WET Labs" SensorID="67" >',
+        "#       <SerialNumber>  2667  </SerialNumber>",
+        "#     </TurbidityMeter>",
+        "#   </sensor>",
+        '#   <sensor Channel="2" >',
+        "#     <PressureSensor >",
+        "#     </PressureSensor>",
+        "#   </sensor>",
+        '#   <sensor Channel="3" >',
+        "#     <!-- A/D voltage 2, Free -->",
+        "#   </sensor>",
+        "# </Sensors>",
+    ]
+)
+
+
+def test_regex_fallback_matches_sensorid_in_any_attribute_position():
+    """SensorID is found and the serial trimmed even when SensorID is not first."""
+    meta = _sensor_metadata(_REGEX_FALLBACK_HEADER, regex_fallback=True)
+
+    assert meta[1]["sensor_type"] == "TurbidityMeter"
+    assert meta[1]["sensor_id"] == "67"
+    assert meta[1]["serial_number"] == "2667"
+
+
+def test_regex_fallback_keeps_sensor_without_serial_or_id():
+    """A sensor element lacking serial and SensorID is still a sensor, not free."""
+    meta = _sensor_metadata(_REGEX_FALLBACK_HEADER, regex_fallback=True)
+
+    assert meta[2]["sensor_type"] == "PressureSensor"
+    assert "sensor_id" not in meta[2]
+    assert "channel_free" not in meta[2]
+
+
+def test_regex_fallback_marks_only_genuinely_free_channel():
+    """channel_free is set when there is no child element, not when serial is absent."""
+    meta = _sensor_metadata(_REGEX_FALLBACK_HEADER, regex_fallback=True)
+
+    assert meta[3]["channel_free"] is True
+    assert "sensor_type" not in meta[3]
+
+
 def test_regex_fallback_agrees_with_xml_path():
     """The two extraction paths must not drift apart.
 

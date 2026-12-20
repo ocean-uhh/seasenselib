@@ -879,25 +879,25 @@ class SbeCnvReader(AbstractReader):
             # Extract SerialNumber
             serial_match = re.search(r'#\s*<SerialNumber>([^<]+)</SerialNumber>', sensor_content)
             if serial_match:
-                metadata['serial_number'] = serial_match.group(1)
-            
+                metadata['serial_number'] = serial_match.group(1).strip()
+
             # Extract CalibrationDate
             cal_date_match = re.search(r'#\s*<CalibrationDate>([^<]+)</CalibrationDate>', sensor_content)
             if cal_date_match:
-                metadata['calibration_date'] = cal_date_match.group(1)
-            
-            # Extract sensor type.  Match on the element that carries SensorID,
-            # not on a tag name ending in "Sensor" -- TurbidityMeter and
-            # WET_LabsCStar are real sensors whose tags do not.
-            sensor_type_match = re.search(
-                r'#\s*<([A-Za-z_][\w.-]*)\s+SensorID="([^"]*)"', sensor_content
-            )
-            if sensor_type_match:
-                metadata['sensor_type'] = sensor_type_match.group(1)
-                metadata['sensor_id'] = sensor_type_match.group(2)
-            elif 'serial_number' not in metadata:
-                # No sensor element and no serial: an unused acquisition channel.
+                metadata['calibration_date'] = cal_date_match.group(1).strip()
+
+            # The sensor is the first child element, whatever its tag; a free
+            # channel has none.  Mirrors the XML path (next(iter(sensor))).
+            element_match = re.search(r'#\s*<([A-Za-z_][\w.-]*)([^>]*)>', sensor_content)
+            if element_match is None:
                 metadata['channel_free'] = True
+            else:
+                metadata['sensor_type'] = element_match.group(1)
+                id_match = re.search(
+                    r'\bSensorID\s*=\s*["\']([^"\']*)["\']', element_match.group(2)
+                )
+                if id_match:
+                    metadata['sensor_id'] = id_match.group(1)
 
             sensor_metadata[channel_num] = metadata
         
