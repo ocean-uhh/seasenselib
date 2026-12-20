@@ -16,10 +16,10 @@
    "id": "cell-1",
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-12-20T08:13:51.377926Z",
-     "iopub.status.busy": "2026-12-20T08:13:51.377766Z",
-     "iopub.status.idle": "2026-12-20T08:13:51.717327Z",
-     "shell.execute_reply": "2026-12-20T08:13:51.716474Z"
+     "iopub.execute_input": "2026-12-20T08:52:16.228587Z",
+     "iopub.status.busy": "2026-12-20T08:52:16.228466Z",
+     "iopub.status.idle": "2026-12-20T08:52:16.537843Z",
+     "shell.execute_reply": "2026-12-20T08:52:16.537191Z"
     }
    },
    "outputs": [],
@@ -47,10 +47,10 @@
    "id": "cell-3",
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-12-20T08:13:51.719460Z",
-     "iopub.status.busy": "2026-12-20T08:13:51.719233Z",
-     "iopub.status.idle": "2026-12-20T08:13:53.225911Z",
-     "shell.execute_reply": "2026-12-20T08:13:53.225010Z"
+     "iopub.execute_input": "2026-12-20T08:52:16.539955Z",
+     "iopub.status.busy": "2026-12-20T08:52:16.539684Z",
+     "iopub.status.idle": "2026-12-20T08:52:17.626360Z",
+     "shell.execute_reply": "2026-12-20T08:52:17.625764Z"
     }
    },
    "outputs": [
@@ -106,10 +106,10 @@
    "id": "cell-5",
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-12-20T08:13:53.227660Z",
-     "iopub.status.busy": "2026-12-20T08:13:53.227370Z",
-     "iopub.status.idle": "2026-12-20T08:13:53.847844Z",
-     "shell.execute_reply": "2026-12-20T08:13:53.846951Z"
+     "iopub.execute_input": "2026-12-20T08:52:17.627757Z",
+     "iopub.status.busy": "2026-12-20T08:52:17.627494Z",
+     "iopub.status.idle": "2026-12-20T08:52:18.054683Z",
+     "shell.execute_reply": "2026-12-20T08:52:18.054054Z"
     }
    },
    "outputs": [
@@ -161,7 +161,7 @@
   },
   {
    "cell_type": "markdown",
-   "id": "882ecd1c",
+   "id": "ba1b0cf1",
    "metadata": {},
    "source": [
     "## RBR TR1050 Thermistor (MAT Format)\n",
@@ -182,10 +182,10 @@
    "id": "cell-7",
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-12-20T08:13:53.849608Z",
-     "iopub.status.busy": "2026-12-20T08:13:53.849421Z",
-     "iopub.status.idle": "2026-12-20T08:14:11.708735Z",
-     "shell.execute_reply": "2026-12-20T08:14:11.707847Z"
+     "iopub.execute_input": "2026-12-20T08:52:18.055971Z",
+     "iopub.status.busy": "2026-12-20T08:52:18.055842Z",
+     "iopub.status.idle": "2026-12-20T08:52:26.437346Z",
+     "shell.execute_reply": "2026-12-20T08:52:26.436630Z"
     }
    },
    "outputs": [
@@ -262,10 +262,10 @@
    "id": "cell-9",
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-12-20T08:14:11.710380Z",
-     "iopub.status.busy": "2026-12-20T08:14:11.710215Z",
-     "iopub.status.idle": "2026-12-20T08:14:12.379871Z",
-     "shell.execute_reply": "2026-12-20T08:14:12.379166Z"
+     "iopub.execute_input": "2026-12-20T08:52:26.438567Z",
+     "iopub.status.busy": "2026-12-20T08:52:26.438436Z",
+     "iopub.status.idle": "2026-12-20T08:52:26.928113Z",
+     "shell.execute_reply": "2026-12-20T08:52:26.927358Z"
     }
    },
    "outputs": [

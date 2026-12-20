@@ -879,27 +879,38 @@
                     <span class="n">channel_num</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">channel_attr</span><span class="p">)</span>
                     <span class="n">metadata</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'channel'</span><span class="p">:</span> <span class="n">channel_num</span><span class="p">}</span>
                     
-                    <span class="c1"># Find sensor type and extract information</span>
-                    <span class="k">for</span> <span class="n">sensor_element</span> <span class="ow">in</span> <span class="n">sensor</span><span class="p">:</span>
-                        <span class="k">if</span> <span class="n">sensor_element</span><span class="o">.</span><span class="n">tag</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'Sensor'</span><span class="p">):</span>
-                            <span class="n">sensor_type</span> <span class="o">=</span> <span class="n">sensor_element</span><span class="o">.</span><span class="n">tag</span>
-                            <span class="n">metadata</span><span class="p">[</span><span class="s1">'sensor_type'</span><span class="p">]</span> <span class="o">=</span> <span class="n">sensor_type</span>
-                            
-                            <span class="c1"># Extract SerialNumber</span>
-                            <span class="n">serial_elem</span> <span class="o">=</span> <span class="n">sensor_element</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">'SerialNumber'</span><span class="p">)</span>
-                            <span class="k">if</span> <span class="n">serial_elem</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">serial_elem</span><span class="o">.</span><span class="n">text</span><span class="p">:</span>
-                                <span class="n">metadata</span><span class="p">[</span><span class="s1">'serial_number'</span><span class="p">]</span> <span class="o">=</span> <span class="n">serial_elem</span><span class="o">.</span><span class="n">text</span>
-                            
-                            <span class="c1"># Extract CalibrationDate</span>
-                            <span class="n">cal_date_elem</span> <span class="o">=</span> <span class="n">sensor_element</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">'CalibrationDate'</span><span class="p">)</span>
-                            <span class="k">if</span> <span class="n">cal_date_elem</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">cal_date_elem</span><span class="o">.</span><span class="n">text</span><span class="p">:</span>
-                                <span class="n">metadata</span><span class="p">[</span><span class="s1">'calibration_date'</span><span class="p">]</span> <span class="o">=</span> <span class="n">cal_date_elem</span><span class="o">.</span><span class="n">text</span>
-                            
-                            <span class="c1"># Extract SensorID if available</span>
-                            <span class="n">sensor_id</span> <span class="o">=</span> <span class="n">sensor_element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'SensorID'</span><span class="p">)</span>
-                            <span class="k">if</span> <span class="n">sensor_id</span><span class="p">:</span>
-                                <span class="n">metadata</span><span class="p">[</span><span class="s1">'sensor_id'</span><span class="p">]</span> <span class="o">=</span> <span class="n">sensor_id</span>
-                    
+                    <span class="c1"># The sensor is the first child element, whatever it is named.</span>
+                    <span class="c1"># Do NOT test the tag name: SeaBird uses tags that do not end</span>
+                    <span class="c1"># in "Sensor" for real sensors -- TurbidityMeter (SensorID 67)</span>
+                    <span class="c1"># and WET_LabsCStar (71) among them -- and a name test drops</span>
+                    <span class="c1"># the whole entry, serial included, leaving a populated</span>
+                    <span class="c1"># channel indistinguishable from a free one.</span>
+                    <span class="n">sensor_element</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">sensor</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+
+                    <span class="k">if</span> <span class="n">sensor_element</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="c1"># A genuinely unused acquisition channel: &lt;sensor</span>
+                        <span class="c1"># Channel="9"&gt; with no child element.  Recorded</span>
+                        <span class="c1"># positively so a free channel can be told apart from a</span>
+                        <span class="c1"># failed parse.</span>
+                        <span class="n">metadata</span><span class="p">[</span><span class="s1">'channel_free'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">metadata</span><span class="p">[</span><span class="s1">'sensor_type'</span><span class="p">]</span> <span class="o">=</span> <span class="n">sensor_element</span><span class="o">.</span><span class="n">tag</span>
+
+                        <span class="c1"># Extract SerialNumber</span>
+                        <span class="n">serial_elem</span> <span class="o">=</span> <span class="n">sensor_element</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">'SerialNumber'</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">serial_elem</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">serial_elem</span><span class="o">.</span><span class="n">text</span><span class="p">:</span>
+                            <span class="n">metadata</span><span class="p">[</span><span class="s1">'serial_number'</span><span class="p">]</span> <span class="o">=</span> <span class="n">serial_elem</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+                        <span class="c1"># Extract CalibrationDate</span>
+                        <span class="n">cal_date_elem</span> <span class="o">=</span> <span class="n">sensor_element</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">'CalibrationDate'</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">cal_date_elem</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">cal_date_elem</span><span class="o">.</span><span class="n">text</span><span class="p">:</span>
+                            <span class="n">metadata</span><span class="p">[</span><span class="s1">'calibration_date'</span><span class="p">]</span> <span class="o">=</span> <span class="n">cal_date_elem</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+                        <span class="c1"># Extract SensorID if available</span>
+                        <span class="n">sensor_id</span> <span class="o">=</span> <span class="n">sensor_element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'SensorID'</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">sensor_id</span><span class="p">:</span>
+                            <span class="n">metadata</span><span class="p">[</span><span class="s1">'sensor_id'</span><span class="p">]</span> <span class="o">=</span> <span class="n">sensor_id</span>
+
                     <span class="n">sensor_metadata</span><span class="p">[</span><span class="n">channel_num</span><span class="p">]</span> <span class="o">=</span> <span class="n">metadata</span>
         
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
@@ -967,19 +978,26 @@
             <span class="c1"># Extract SerialNumber</span>
             <span class="n">serial_match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s1">'#\s*&lt;SerialNumber&gt;([^&lt;]+)&lt;/SerialNumber&gt;'</span><span class="p">,</span> <span class="n">sensor_content</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">serial_match</span><span class="p">:</span>
-                <span class="n">metadata</span><span class="p">[</span><span class="s1">'serial_number'</span><span class="p">]</span> <span class="o">=</span> <span class="n">serial_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-            
+                <span class="n">metadata</span><span class="p">[</span><span class="s1">'serial_number'</span><span class="p">]</span> <span class="o">=</span> <span class="n">serial_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
             <span class="c1"># Extract CalibrationDate</span>
             <span class="n">cal_date_match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s1">'#\s*&lt;CalibrationDate&gt;([^&lt;]+)&lt;/CalibrationDate&gt;'</span><span class="p">,</span> <span class="n">sensor_content</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">cal_date_match</span><span class="p">:</span>
-                <span class="n">metadata</span><span class="p">[</span><span class="s1">'calibration_date'</span><span class="p">]</span> <span class="o">=</span> <span class="n">cal_date_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-            
-            <span class="c1"># Extract sensor type</span>
-            <span class="n">sensor_type_match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s1">'#\s*&lt;(\w+Sensor)\s+SensorID="([^"]*)"'</span><span class="p">,</span> <span class="n">sensor_content</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">sensor_type_match</span><span class="p">:</span>
-                <span class="n">metadata</span><span class="p">[</span><span class="s1">'sensor_type'</span><span class="p">]</span> <span class="o">=</span> <span class="n">sensor_type_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-                <span class="n">metadata</span><span class="p">[</span><span class="s1">'sensor_id'</span><span class="p">]</span> <span class="o">=</span> <span class="n">sensor_type_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-            
+                <span class="n">metadata</span><span class="p">[</span><span class="s1">'calibration_date'</span><span class="p">]</span> <span class="o">=</span> <span class="n">cal_date_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+            <span class="c1"># The sensor is the first child element, whatever its tag; a free</span>
+            <span class="c1"># channel has none.  Mirrors the XML path (next(iter(sensor))).</span>
+            <span class="n">element_match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s1">'#\s*&lt;([A-Za-z_][\w.-]*)([^&gt;]*)&gt;'</span><span class="p">,</span> <span class="n">sensor_content</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">element_match</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">metadata</span><span class="p">[</span><span class="s1">'channel_free'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">metadata</span><span class="p">[</span><span class="s1">'sensor_type'</span><span class="p">]</span> <span class="o">=</span> <span class="n">element_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+                <span class="n">id_match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
+                    <span class="sa">r</span><span class="s1">'\bSensorID\s*=\s*["</span><span class="se">\'</span><span class="s1">]([^"</span><span class="se">\'</span><span class="s1">]*)["</span><span class="se">\'</span><span class="s1">]'</span><span class="p">,</span> <span class="n">element_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+                <span class="p">)</span>
+                <span class="k">if</span> <span class="n">id_match</span><span class="p">:</span>
+                    <span class="n">metadata</span><span class="p">[</span><span class="s1">'sensor_id'</span><span class="p">]</span> <span class="o">=</span> <span class="n">id_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
             <span class="n">sensor_metadata</span><span class="p">[</span><span class="n">channel_num</span><span class="p">]</span> <span class="o">=</span> <span class="n">metadata</span>
         
         <span class="k">return</span> <span class="n">sensor_metadata</span>
