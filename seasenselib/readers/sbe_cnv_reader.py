@@ -780,27 +780,38 @@ class SbeCnvReader(AbstractReader):
                     channel_num = int(channel_attr)
                     metadata: dict[str, str | int] = {'channel': channel_num}
                     
-                    # Find sensor type and extract information
-                    for sensor_element in sensor:
-                        if sensor_element.tag.endswith('Sensor'):
-                            sensor_type = sensor_element.tag
-                            metadata['sensor_type'] = sensor_type
-                            
-                            # Extract SerialNumber
-                            serial_elem = sensor_element.find('SerialNumber')
-                            if serial_elem is not None and serial_elem.text:
-                                metadata['serial_number'] = serial_elem.text
-                            
-                            # Extract CalibrationDate
-                            cal_date_elem = sensor_element.find('CalibrationDate')
-                            if cal_date_elem is not None and cal_date_elem.text:
-                                metadata['calibration_date'] = cal_date_elem.text
-                            
-                            # Extract SensorID if available
-                            sensor_id = sensor_element.get('SensorID')
-                            if sensor_id:
-                                metadata['sensor_id'] = sensor_id
-                    
+                    # The sensor is the first child element, whatever it is named.
+                    # Do NOT test the tag name: SeaBird uses tags that do not end
+                    # in "Sensor" for real sensors -- TurbidityMeter (SensorID 67)
+                    # and WET_LabsCStar (71) among them -- and a name test drops
+                    # the whole entry, serial included, leaving a populated
+                    # channel indistinguishable from a free one.
+                    sensor_element = next(iter(sensor), None)
+
+                    if sensor_element is None:
+                        # A genuinely unused acquisition channel: <sensor
+                        # Channel="9"> with no child element.  Recorded
+                        # positively so a free channel can be told apart from a
+                        # failed parse.
+                        metadata['channel_free'] = True
+                    else:
+                        metadata['sensor_type'] = sensor_element.tag
+
+                        # Extract SerialNumber
+                        serial_elem = sensor_element.find('SerialNumber')
+                        if serial_elem is not None and serial_elem.text:
+                            metadata['serial_number'] = serial_elem.text.strip()
+
+                        # Extract CalibrationDate
+                        cal_date_elem = sensor_element.find('CalibrationDate')
+                        if cal_date_elem is not None and cal_date_elem.text:
+                            metadata['calibration_date'] = cal_date_elem.text.strip()
+
+                        # Extract SensorID if available
+                        sensor_id = sensor_element.get('SensorID')
+                        if sensor_id:
+                            metadata['sensor_id'] = sensor_id
+
                     sensor_metadata[channel_num] = metadata
         
         except Exception as e:
@@ -875,12 +886,19 @@ class SbeCnvReader(AbstractReader):
             if cal_date_match:
                 metadata['calibration_date'] = cal_date_match.group(1)
             
-            # Extract sensor type
-            sensor_type_match = re.search(r'#\s*<(\w+Sensor)\s+SensorID="([^"]*)"', sensor_content)
+            # Extract sensor type.  Match on the element that carries SensorID,
+            # not on a tag name ending in "Sensor" -- TurbidityMeter and
+            # WET_LabsCStar are real sensors whose tags do not.
+            sensor_type_match = re.search(
+                r'#\s*<([A-Za-z_][\w.-]*)\s+SensorID="([^"]*)"', sensor_content
+            )
             if sensor_type_match:
                 metadata['sensor_type'] = sensor_type_match.group(1)
                 metadata['sensor_id'] = sensor_type_match.group(2)
-            
+            elif 'serial_number' not in metadata:
+                # No sensor element and no serial: an unused acquisition channel.
+                metadata['channel_free'] = True
+
             sensor_metadata[channel_num] = metadata
         
         return sensor_metadata

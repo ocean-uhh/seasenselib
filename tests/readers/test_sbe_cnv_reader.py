@@ -1,4 +1,5 @@
 import logging
+from pathlib import Path
 from types import SimpleNamespace
 import warnings
 
@@ -178,3 +179,144 @@ def test_controlled_pycnv_logging_filters_and_restores_logger(caplog):
     assert handler.get_active_forwarder() is None
     assert pycnv_logger.propagate is False
     assert pycnv_logger.level == logging.NOTSET
+
+
+# ---------------------------------------------------------------------------
+# Sensor metadata from the CNV <Sensors> block
+# ---------------------------------------------------------------------------
+
+_FIXTURES = Path(__file__).parent / "fixtures"
+_LP04_CNV = _FIXTURES / "lp04.cnv"
+
+
+def _cnv_header(path):
+    """Return the ``#``/``*`` header of a CNV file, up to and including ``*END*``."""
+    text = path.read_text(encoding="latin-1")
+    return text.split("*END*")[0]
+
+
+def _sensor_metadata(header, *, regex_fallback=False):
+    """Call the reader's private sensor-metadata extractor on a raw header."""
+    reader = object.__new__(SbeCnvReader)
+    if regex_fallback:
+        return reader._SbeCnvReader__extract_sensor_metadata_from_regex(header)  # noqa: SLF001
+    return reader._SbeCnvReader__extract_sensor_metadata_from_xml(header)  # noqa: SLF001
+
+
+# A minimal <Sensors> block exercising the three shapes a channel can take:
+# a conventionally-named sensor, a sensor whose tag does not end in "Sensor",
+# and a genuinely unused channel.
+_SYNTHETIC_HEADER = "\n".join(
+    [
+        '# <Sensors count="4" >',
+        '#   <sensor Channel="1" >',
+        "#     <!-- Frequency 0, Temperature -->",
+        '#     <TemperatureSensor SensorID="55" >',
+        "#       <SerialNumber>4823</SerialNumber>",
+        "#       <CalibrationDate>07-May-21</CalibrationDate>",
+        "#     </TemperatureSensor>",
+        "#   </sensor>",
+        '#   <sensor Channel="2" >',
+        "#     <!-- A/D voltage 0, Turbidity Meter, WET Labs, ECO-NTU -->",
+        '#     <TurbidityMeter SensorID="67" >',
+        "#       <SerialNumber>FLNTURTD-3219</SerialNumber>",
+        "#       <CalibrationDate>11-Jul-13</CalibrationDate>",
+        "#     </TurbidityMeter>",
+        "#   </sensor>",
+        '#   <sensor Channel="3" >',
+        "#     <!-- A/D voltage 1, Transmissometer, WET Labs C-Star -->",
+        '#     <WET_LabsCStar SensorID="71" >',
+        "#       <SerialNumber>2033</SerialNumber>",
+        "#     </WET_LabsCStar>",
+        "#   </sensor>",
+        '#   <sensor Channel="4" >',
+        "#     <!-- A/D voltage 2, Free -->",
+        "#   </sensor>",
+        "# </Sensors>",
+    ]
+)
+
+
+def test_sensor_metadata_captures_tags_not_ending_in_sensor():
+    """TurbidityMeter and WET_LabsCStar are real sensors with non-"Sensor" tags.
+
+    Matching on a tag name ending in "Sensor" drops the entire entry -- serial,
+    calibration date and SensorID -- and leaves a populated channel looking
+    exactly like a free one.
+    """
+    meta = _sensor_metadata(_SYNTHETIC_HEADER)
+
+    assert meta[2]["sensor_type"] == "TurbidityMeter"
+    assert meta[2]["serial_number"] == "FLNTURTD-3219"
+    assert meta[2]["sensor_id"] == "67"
+    assert meta[2]["calibration_date"] == "11-Jul-13"
+
+    assert meta[3]["sensor_type"] == "WET_LabsCStar"
+    assert meta[3]["serial_number"] == "2033"
+    assert meta[3]["sensor_id"] == "71"
+
+
+def test_conventionally_named_sensor_is_unaffected():
+    meta = _sensor_metadata(_SYNTHETIC_HEADER)
+
+    assert meta[1]["sensor_type"] == "TemperatureSensor"
+    assert meta[1]["serial_number"] == "4823"
+    assert meta[1]["sensor_id"] == "55"
+    assert "channel_free" not in meta[1]
+
+
+def test_free_channel_is_marked_and_distinguishable_from_a_populated_one():
+    """A free channel must be positively marked, not merely empty.
+
+    Without this, a channel whose sensor failed to parse is indistinguishable
+    from a channel that genuinely carries no sensor.
+    """
+    meta = _sensor_metadata(_SYNTHETIC_HEADER)
+
+    assert meta[4]["channel_free"] is True
+    assert "sensor_type" not in meta[4]
+    assert "serial_number" not in meta[4]
+
+    populated = [ch for ch in (1, 2, 3)]
+    assert all("channel_free" not in meta[ch] for ch in populated)
+
+
+def test_lp04_fixture_turbidity_channel_is_captured():
+    """The committed lp04 fixture carries a TurbidityMeter on channel 6."""
+    meta = _sensor_metadata(_cnv_header(_LP04_CNV))
+
+    assert meta[6]["sensor_type"] == "TurbidityMeter"
+    assert meta[6]["serial_number"] == "2667"
+
+
+def test_one_device_on_two_channels_keeps_both_entries():
+    """lp04's WET Labs FLNTU serves the fluorometer and turbidity channels.
+
+    A serial appearing on two channels is one physical instrument, and both
+    channels must retain it -- dropping either loses the link between the
+    measurement and the hardware.
+    """
+    meta = _sensor_metadata(_cnv_header(_LP04_CNV))
+
+    assert meta[5]["sensor_type"] == "FluoroWetlabECO_AFL_FL_Sensor"
+    assert meta[5]["serial_number"] == meta[6]["serial_number"] == "2667"
+
+
+def test_regex_fallback_agrees_with_xml_path():
+    """The two extraction paths must not drift apart.
+
+    They are independent implementations of the same parse, and the tag-name
+    assumption was wrong in both. Comparing them keeps a fix to one from
+    silently leaving the other broken.
+    """
+    header = _cnv_header(_LP04_CNV)
+    from_xml = _sensor_metadata(header)
+    from_regex = _sensor_metadata(header, regex_fallback=True)
+
+    assert set(from_xml) == set(from_regex)
+    for channel, xml_meta in from_xml.items():
+        regex_meta = from_regex[channel]
+        for key in ("sensor_type", "sensor_id", "serial_number"):
+            assert xml_meta.get(key) == regex_meta.get(key), (
+                f"channel {channel} disagrees on {key}"
+            )
