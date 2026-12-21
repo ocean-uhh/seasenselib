@@ -120,7 +120,7 @@ class PotentialTemperatureDerivation(IDerivation):
 
             if len(press) == 1:
                 pres_name = press[0]
-            elif len(press) == len(sals):
+            elif len(press) == len(temps):
                 pres_name = press[i]
             else: 
                 warnings.append(
