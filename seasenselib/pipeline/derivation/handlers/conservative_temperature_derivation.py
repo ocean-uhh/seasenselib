@@ -130,7 +130,7 @@ class ConservativeTemperatureDerivation(IDerivation):
                 pres_name = press[i]
             else: 
                 warnings.append(
-                    f"Conservative temperaure not derived: number of temperature ({len(temps)}) and pressure variables ({len(press)}) not matching."
+                    f"Conservative temperature not derived: number of temperature ({len(temps)}) and pressure variables ({len(press)}) not matching."
                 )
                 return outputs, warnings
 
