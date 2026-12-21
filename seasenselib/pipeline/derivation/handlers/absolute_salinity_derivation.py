@@ -163,7 +163,13 @@ class AbsoluteSalinityDerivation(IDerivation):
                         "used for absolute salinity derivation"
                     )
                     sa_da.attrs["comment"] = f"{comment}; {note}".strip("; ")
-                outputs[output_name] = sa_da
+                    
+                if output_name in outputs:
+                    warning = f"{output_name} already present in output, derivation stopped to avoid override."
+                    warnings.append(warning)
+                    raise ValueError(warning)
+                else:
+                    outputs[output_name] = sa_da
 
             except Exception as e:
                 warnings.append(f"Absolute salinity derivation failed: {str(e)}")

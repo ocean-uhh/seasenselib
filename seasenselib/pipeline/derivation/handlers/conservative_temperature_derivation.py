@@ -183,7 +183,13 @@ class ConservativeTemperatureDerivation(IDerivation):
                         "used for conservative temperature derivation"
                     )
                     ct_da.attrs["comment"] = f"{comment}; {note}".strip("; ")
-                outputs[output_name] = ct_da
+
+                if output_name in outputs:
+                    warning = f"{output_name} already present in output, derivation stopped to avoid override."
+                    warnings.append(warning)
+                    raise ValueError(warning)
+                else:
+                    outputs[output_name] = ct_da
 
             except Exception as e:
                 warnings.append(f"Conservative temperature derivation failed: {str(e)}")
